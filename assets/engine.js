@@ -30,7 +30,7 @@ const engines = {
 const lab = one('#lab'), split = one('#split'), motion = one('#motion')
 const rotors = {fan:document.getElementById('intro-rotor')}, library = {}
 const mobileScreen=matchMedia('(max-width: 540px), (max-width: 980px) and (orientation: landscape) and (max-height: 540px)')
-let kind = 'fan', stopped = reduced.matches || !!navigator.connection?.saveData, visible = false, heroTimer
+let kind = 'fan', stopped = false, visible = false, heroTimer
 const buttons = all('[data-engine]')
 
 function play() {
@@ -67,7 +67,6 @@ motion.onclick = () => {
   play()
 }
 reduced.addEventListener('change',()=>{
-  stopped = reduced.matches
   document.documentElement.classList.remove('motion-enabled')
   play()
 })

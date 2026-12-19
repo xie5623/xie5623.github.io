@@ -44,7 +44,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
   @keyframes start-in{from{opacity:0;transform:scale(.94)}}
   @media(max-height:460px){#preflight svg{width:42svh;margin-bottom:6px}}
   @media(prefers-reduced-motion:reduce){
-    #preflight *{animation:none!important}
+    #preflight .start-mark{animation:none}
     #preflight.leaving{transition:none}
   }
 </style>
@@ -56,11 +56,11 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <meta property="og:url" content="https://xyhnwpu.space/">
 <meta property="og:image" content="https://xyhnwpu.space/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="assets/home.css?v=energy1">
+<link rel="preload" as="style" href="assets/home.css?v=motion1">
 <link rel="preload" as="style" href="assets/engine.css?v=start1">
 <script src="assets/home.js?v=m1220" defer></script>
 <script src="assets/gas.js" defer></script>
-<script src="assets/engine.js?v=start1" defer></script>
+<script src="assets/engine.js?v=motion1" defer></script>
 <link rel="preload" as="style" href="assets/site.css?v=m1220">
 <script defer src="assets/site.js?v=m1220" data-page="home" data-root=""></script>
 </head>
@@ -122,7 +122,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
     if(!root.classList.contains('starting'))return
     clearTimeout(limit)
     root.classList.remove('starting')
-    strip?.remove()
+    strip.remove()
     const image=document.querySelector('#fan img')
     if(image && !(image.complete && image.naturalWidth)){
       // Keep the fan illustration in place if the full engine is late or unavailable.
@@ -138,25 +138,22 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
   }
   const limit=setTimeout(reveal,8000)
   addEventListener('pageshow',e=>{if(e.persisted)reveal()})
-  let strip
-  if(!reduceMotion && !navigator.connection?.saveData){
-    strip=new Image()
-    strip.id='intro-rotor'
-    strip.style.display='none'
-    strip.alt=''
-    strip.fetchPriority='high'
-    strip.src='assets/rotor.webp'
-    splash.append(strip)
-  }
+  const strip=new Image()
+  strip.id='intro-rotor'
+  strip.style.display='none'
+  strip.alt=''
+  strip.fetchPriority='high'
+  strip.src='assets/rotor.webp'
+  splash.append(strip)
   document.addEventListener('DOMContentLoaded',async()=>{
     const engine=document.querySelector('#fan img')
     const logo=document.querySelector('#sitebar img')
-    await Promise.allSettled([minimumDisplay,engine.decode(),logo?.decode(),strip?.decode(),document.fonts.ready])
+    await Promise.allSettled([minimumDisplay,engine.decode(),logo?.decode(),strip.decode(),document.fonts.ready])
     requestAnimationFrame(reveal)
   })
 })()
 </script>
-<link rel="stylesheet" href="assets/home.css?v=energy1">
+<link rel="stylesheet" href="assets/home.css?v=motion1">
 <link rel="stylesheet" href="assets/engine.css?v=start1">
 <link rel="stylesheet" href="assets/site.css?v=m1220">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">

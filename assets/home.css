@@ -259,7 +259,9 @@ figcaption{font-size:14px;color:#556985;margin-top:10px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  ::view-transition-group(*),html:not(.motion-enabled) *,html:not(.motion-enabled) *:before,html:not(.motion-enabled) *:after{animation:none!important;transition:none!important}
+  ::view-transition-group(*),
+  html:not(.motion-enabled) :where(:not(#preflight .blades,#preflight .rim)),
+  html:not(.motion-enabled) *:before,html:not(.motion-enabled) *:after{animation:none!important;transition:none!important}
 }
 @media print{
   .sky .display,.actions,.scroll,.box-link,.email button,.base,.caption .icon,.line-link{display:none}
