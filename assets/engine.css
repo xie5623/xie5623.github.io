@@ -1,14 +1,16 @@
 /* Homepage • assembled view */
-.airframe{position:absolute;inset:8% 0 auto;aspect-ratio:18/11;rotate:-16deg;animation:take-shape 1.85s cubic-bezier(.2,.68,.15,1) both}
-@keyframes take-shape{from{opacity:0;clip-path:inset(0 98% 0 0);translate:4% 0}to{opacity:1;clip-path:inset(0);translate:0}}
+.airframe{position:absolute;inset:8% 0 auto;aspect-ratio:18/11;rotate:-16deg;animation:take-shape 1s cubic-bezier(.2,.68,.15,1) both}
+@keyframes take-shape{from{opacity:.42;translate:3% 0;scale:.96}to{opacity:1;translate:0;scale:1}}
 .powerplant,.powerplant img{position:absolute;inset:0;width:100%;height:100%}
 .powerplant{opacity:0;visibility:hidden;transform:translateX(7%) scale(.94);transition:opacity .55s,transform .85s var(--ease),visibility .8s}
 .powerplant.active{visibility:visible;opacity:1;transform:none;transition:opacity .65s .26s,transform 1.15s var(--ease)}
 .powerplant canvas{position:absolute;mask-image:radial-gradient(ellipse 50% 50% at 48% center,black 94%,transparent 100%)}
+#fan>svg{position:absolute;height:92%;top:4%;left:50%;translate:-50% 0;overflow:visible}
+#fan:has(>svg) :is(img,canvas){visibility:hidden}
 #fan canvas{left:3.4811%;width:40.4172%;height:79.3647%;top:10.31765%}
 #jet canvas{left:6.6345%;width:28.95054%;height:55.2692%;top:22.3654%;mask-image:radial-gradient(ellipse 49% 48% at 43% center,#000 90%,transparent 100%)}
 .figure-note b{font-weight:500}
-.figure-note{animation:enter .85s .88s var(--ease) backwards}
+.figure-note{animation:enter .8s .36s var(--ease) backwards}
 .draft,.draft g,.streams{transition:transform 1.2s var(--ease),opacity .75s}
 .display.jet .draft{transform:translateX(-7%) scale(.79)}
 .display.jet .streams{transform:scaleY(.7) rotate(-5deg)}
@@ -17,7 +19,7 @@
 .display.jet .particle{stroke:#d57732}
 .display.jet .shadow{opacity:.52;transform:translateY(-95%)}
 .shadow{transition:opacity .7s,transform 1.2s var(--ease)}
-.model-tools{position:absolute;bottom:0;right:6.5%;border-radius:38px;background:#fafdffdf;border:1px solid #b7cbe599;gap:4px;padding:4px;box-shadow:0 6px 22px #234e7e0c;backdrop-filter:blur(14px);animation:enter .85s .95s var(--ease) backwards}
+.model-tools{position:absolute;bottom:0;right:6.5%;border-radius:38px;background:#fafdffdf;border:1px solid #b7cbe599;gap:4px;padding:4px;box-shadow:0 6px 22px #234e7e0c;backdrop-filter:blur(14px);animation:enter .8s .42s var(--ease) backwards}
 .model-tools button,.selector button{font-weight:550;font-size:14px;justify-content:center;color:#244260;height:42px;border-radius:32px;white-space:nowrap}
 .selector{display:flex;position:relative;isolation:isolate}
 .selector button{width:59px}

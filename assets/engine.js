@@ -28,7 +28,7 @@ const engines = {
   }
 }
 const lab = one('#lab'), split = one('#split'), motion = one('#motion')
-const rotors = {}, library = {}
+const rotors = {fan:document.getElementById('intro-rotor')}, library = {}
 const mobileScreen=matchMedia('(max-width: 540px), (max-width: 980px) and (orientation: landscape) and (max-height: 540px)')
 let kind = 'fan', stopped = reduced.matches || !!navigator.connection?.saveData, visible = false, heroTimer
 const buttons = all('[data-engine]')
@@ -43,12 +43,11 @@ function play() {
   if (idle) return
   if (!rotors[kind]) {
     const strip = rotors[kind] = new Image()
-    strip.onload = play
     strip.src = kind === 'fan' ? 'assets/rotor.webp' : 'assets/jet/spin.webp'
-    return
   }
   const sheet = rotors[kind]
-  if (!sheet.complete || !sheet.naturalWidth) return
+  if (!sheet.complete) { sheet.onload=play; return }
+  if (!sheet.naturalWidth) return
   const c = one('#'+kind+' canvas'), ctx = c.getContext('2d')
   let lastFrame=-1
   function spin(time) {

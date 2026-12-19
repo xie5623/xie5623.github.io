@@ -13,6 +13,41 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <title>解宇航 · 飞行器动力 | 西北工业大学 2028 届</title>
 <meta name="description" content="解宇航，西北工业大学飞行器动力专业 2028 届本科生。查看气体动力学计算系统、金属拼装模型、六路竞赛抢答器和国家级大创项目，下载求职简历。">
 <meta name="theme-color" content="#f6faff">
+<link rel="preload" as="image" href="assets/fan/main.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/wing.svg">
+<style>
+  html.starting{overflow:hidden;background:#f5f9ff}
+  .starting body>:not(#preflight){visibility:hidden}
+  .starting .sky *{animation-play-state:paused!important}
+  #preflight{
+    display:none;position:fixed;inset:0;z-index:1000;place-items:center;isolation:isolate;
+    font:14px/1.4 Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#0a1d3a;
+    background:radial-gradient(ellipse at 50% 44%,#dcecff,#f6faff 62%,#fbfdff);
+  }
+  #preflight.active{display:grid}
+  #preflight:before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(#5b8dc019 1px,transparent 1px),linear-gradient(90deg,#5b8dc019 1px,transparent 1px);
+    background-size:42px 42px;background-position:center;
+    mask-image:radial-gradient(ellipse 50% 62%,#000,transparent)
+  }
+  #preflight .start-mark{text-align:center;animation:start-in .28s .2s both}
+  #preflight svg{display:block;width:clamp(164px,31vmin,254px);max-width:64vw;margin:0 auto 17px;overflow:visible}
+  #preflight .blades,#preflight .rim{transform-origin:120px 120px;animation:start-turn 5.6s linear infinite}
+  #preflight .rim{animation-duration:2.8s;animation-direction:reverse}
+  #preflight b{font-size:clamp(21px,2vw,26px);letter-spacing:-.055em}
+  #preflight b span{font-weight:400;color:#125bfa}
+  #preflight small{display:block;margin-top:9px;letter-spacing:.18em;color:#456488;font-size:13px}
+  #preflight.leaving{opacity:0;pointer-events:none;transition:opacity .42s ease-out}
+  #preflight.leaving .start-mark{animation-play-state:paused;scale:1.065;transition:scale .4s ease-in}
+  @keyframes start-turn{to{transform:rotate(1turn)}}
+  @keyframes start-in{from{opacity:0;transform:scale(.94)}}
+  @media(max-height:460px){#preflight svg{width:42svh;margin-bottom:6px}}
+  @media(prefers-reduced-motion:reduce){
+    #preflight *{animation:none!important}
+    #preflight.leaving{transition:none}
+  }
+</style>
 <link rel="canonical" href="https://xyhnwpu.space/">
 <link rel="icon" href="assets/wing.svg">
 <meta property="og:type" content="website">
@@ -21,15 +56,109 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <meta property="og:url" content="https://xyhnwpu.space/">
 <meta property="og:image" content="https://xyhnwpu.space/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/home.css?v=m1220">
-<link rel="stylesheet" href="assets/engine.css?v=m1220">
+<link rel="preload" as="style" href="assets/home.css?v=m1220">
+<link rel="preload" as="style" href="assets/engine.css?v=start1">
 <script src="assets/home.js?v=m1220" defer></script>
 <script src="assets/gas.js" defer></script>
-<script src="assets/engine.js?v=m1220" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=m1220">
+<script src="assets/engine.js?v=start1" defer></script>
+<link rel="preload" as="style" href="assets/site.css?v=m1220">
 <script defer src="assets/site.js?v=m1220" data-page="home" data-root=""></script>
 </head>
 <body id="home">
+<div id="preflight" role="status" aria-label="正在加载首页">
+  <div class="start-mark">
+    <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="cowl" x2=".25" y2="1">
+          <stop stop-color="#fff"/><stop offset=".46" stop-color="#b6ceea"/><stop offset=".78" stop-color="#6e92bd"/><stop offset="1" stop-color="#eaf6ff"/>
+        </linearGradient>
+        <linearGradient id="vane" x1="0" y1=".25" x2=".84" y2=".7">
+          <stop stop-color="#bad8f8"/><stop offset=".38" stop-color="#6a94c8"/><stop offset=".68" stop-color="#244878"/><stop offset="1" stop-color="#091e41"/>
+        </linearGradient>
+        <radialGradient id="cone" cx=".34" cy=".26" r=".79">
+          <stop stop-color="#70baff"/><stop offset=".5" stop-color="#115ff4"/><stop offset="1" stop-color="#052d85"/>
+        </radialGradient>
+        <g id="blade">
+          <path d="M114 102Q146 75 135 47Q145 49 155 54Q158 83 119 103Z" fill="url(#vane)"/>
+          <path d="M114 102Q146 75 135 47" stroke="#acd5ff" stroke-width=".85"/>
+        </g>
+        <g id="blade-set"><use href="#blade"/><use href="#blade" transform="rotate(20 120 120)"/><use href="#blade" transform="rotate(40 120 120)"/></g>
+      </defs>
+      <g stroke="#87a9d2">
+        <path d="M-53 120H293M120 0V240" stroke-dasharray="3 5"/>
+        <path d="M-60 120h14m-7-7v14m339-7h14m-7-7v14M28 28h12m-6-6v12m166 178h12m-6-6v12"/>
+        <circle cx="120" cy="120" r="109" opacity=".68"/>
+        <circle cx="120" cy="120" r="98" stroke-width="4" stroke-dasharray=".9 5.514"/>
+        <circle cx="120" cy="120" r="91"/>
+      </g>
+      <g class="rim" stroke="#125bfa" stroke-width="2.4" stroke-linecap="round">
+        <path d="M120 11a109 109 0 0 1 94.4 54.5M120 229a109 109 0 0 1-94.4-54.5"/>
+        <circle cx="120" cy="11" r="4.5" fill="#125bfa" stroke="#fff"/>
+      </g>
+      <circle cx="120" cy="120" r="84" fill="url(#cowl)" stroke="#91aecd"/>
+      <circle cx="120" cy="120" r="76" fill="#071d3d" stroke="#345a8e" stroke-width="3"/>
+      <g class="blades">
+        <use href="#blade-set"/><use href="#blade-set" transform="rotate(60 120 120)"/>
+        <use href="#blade-set" transform="rotate(120 120 120)"/><use href="#blade-set" transform="rotate(180 120 120)"/>
+        <use href="#blade-set" transform="rotate(240 120 120)"/><use href="#blade-set" transform="rotate(300 120 120)"/>
+        <circle cx="120" cy="120" r="21" fill="url(#cone)" stroke="#a1c9ff"/>
+        <path d="M120 120c0-6 9-5 9 1 0 9-15 12-20 1-3-7 2-16 10-20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <b aria-hidden="true">xyhnwpu<span>.space</span></b>
+    <small>正在加载首页</small>
+  </div>
+</div>
+<script>
+;(() => {
+  const splash=document.getElementById('preflight')
+  if(location.hash && location.hash!=='#home')return splash.remove()
+  const root=document.documentElement
+  const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches
+  const start=performance.now()
+  root.classList.add('starting')
+  splash.classList.add('active')
+  function reveal(){
+    if(!root.classList.contains('starting'))return
+    clearTimeout(limit)
+    root.classList.remove('starting')
+    strip?.remove()
+    const image=document.querySelector('#fan img')
+    if(image && !(image.complete && image.naturalWidth)){
+      // Keep the fan illustration in place if the full engine is late or unavailable.
+      const fallback=splash.querySelector('svg')
+      image.parentElement.append(fallback)
+      image.addEventListener('load',()=>fallback.remove(),{once:true})
+      return splash.remove()
+    }
+    if(performance.now()-start<200 || reduceMotion)return splash.remove()
+    splash.setAttribute('aria-hidden','true')
+    splash.classList.add('leaving')
+    setTimeout(()=>splash.remove(),450)
+  }
+  const limit=setTimeout(reveal,8000)
+  addEventListener('pageshow',e=>{if(e.persisted)reveal()})
+  let strip
+  if(!reduceMotion && !navigator.connection?.saveData){
+    strip=new Image()
+    strip.id='intro-rotor'
+    strip.style.display='none'
+    strip.alt=''
+    strip.fetchPriority='high'
+    strip.src='assets/rotor.webp'
+    splash.append(strip)
+  }
+  document.addEventListener('DOMContentLoaded',async()=>{
+    const engine=document.querySelector('#fan img')
+    const logo=document.querySelector('#sitebar img')
+    await Promise.allSettled([engine.decode(),logo?.decode(),strip?.decode(),document.fonts.ready])
+    requestAnimationFrame(reveal)
+  })
+})()
+</script>
+<link rel="stylesheet" href="assets/home.css?v=m1220">
+<link rel="stylesheet" href="assets/engine.css?v=start1">
+<link rel="stylesheet" href="assets/site.css?v=m1220">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
   <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
