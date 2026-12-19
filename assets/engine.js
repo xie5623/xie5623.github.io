@@ -29,7 +29,8 @@ const engines = {
 }
 const lab = one('#lab'), split = one('#split'), motion = one('#motion')
 const rotors = {}, library = {}
-let kind = 'fan', stopped = reduced.matches, visible = false, heroTimer
+const mobileScreen=matchMedia('(max-width: 540px), (max-width: 980px) and (orientation: landscape) and (max-height: 540px)')
+let kind = 'fan', stopped = reduced.matches || !!navigator.connection?.saveData, visible = false, heroTimer
 const buttons = all('[data-engine]')
 
 function play() {
@@ -77,6 +78,8 @@ play()
 
 function changeEngine(next) {
   kind = next
+  const image=one('#'+kind+' img')
+  if(!image.src && image.dataset.src)image.src=image.dataset.src
   buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.engine===kind))
   all('.powerplant').forEach(el=>el.classList.toggle('active',el.id===kind))
   for (const el of [display,lab]) el.classList.toggle('jet',kind==='jet')
@@ -98,22 +101,31 @@ function movieFor(id) {
   v.playsInline=true
   v.preload='auto'
   v.disablePictureInPicture=true
-  if (!v.canPlayType('video/mp4; codecs="avc1.640033"')) return Promise.resolve(null)
+  const compact=mobileScreen.matches || navigator.connection?.saveData
+  const codec=compact?'avc1.640020':'avc1.640033'
+  if (!v.canPlayType('video/mp4; codecs="'+codec+'"')) return Promise.resolve(null)
   return new Promise(resolve=>{
+    function finish(movie){
+      clearTimeout(timeout)
+      v.onerror=v.onprogress=v.onloadeddata=v.oncanplaythrough=null
+      if(!movie){v.removeAttribute('src');v.load()}
+      resolve(movie)
+    }
+    // Keep the exploded view accessible if a browser defers video preloading.
+    const timeout=setTimeout(()=>finish(null),12000)
     // Buffer the forward turn before starting the synchronized timeline.
     const ready=()=>{
       if(v.readyState<2)return
       const end=v.buffered.length?v.buffered.end(0):0
       if(v.readyState===4 || end>=turnTime){
-        v.onprogress=v.onloadeddata=v.oncanplaythrough=null
-        resolve(v)
+        finish(v)
       }else if(pending && kind===id && lab.open){
         describe(scene.overview,'正在载入高清视角 · '+Math.round(100*end/turnTime)+'%')
       }
     }
     v.onprogress=v.onloadeddata=v.oncanplaythrough=ready
-    v.onerror=()=>resolve(null)
-    v.src='assets/'+id+'/smooth.mp4'
+    v.onerror=()=>finish(null)
+    v.src='assets/'+id+'/'+(compact?'mobile':'smooth')+'.mp4'
   })
 }
 function atlas(id) {
@@ -240,7 +252,7 @@ async function prepare(id) {
   } catch {
     if(ticket!==version) return
     direction=0
-    describe('部件未载入','请检查网页的 assets 目录是否完整，再关闭并重新打开演示。')
+    describe('部件未载入','请检查网络连接，关闭演示后再试一次。')
     controls()
   }
 }
@@ -284,7 +296,12 @@ function orbit(x,y,angle,width,t) {
     video.dataset.dir=dir
     if(Math.abs(video.currentTime-target)>.025)video.currentTime=target
     video.playbackRate=DURATION/speedMs()
-    video.play().catch(()=>{})
+    video.play().catch(error=>{
+      if(error.name!=='NotAllowedError' || assets?.movie!==video)return
+      video.hidden=true
+      assets.movie=null
+      wake()
+    })
   }
 }
 function line(x,y,x2,y2,color,size=1) {
@@ -599,14 +616,22 @@ surface.addEventListener('click',e=>{
   const {cx,cy,tall}=geometry
   const x=tall?e.clientY-cy:e.clientX-cx
   const y=tall?e.clientX-cx:e.clientY-cy
-  const hit=surface.hits.findIndex(p=>Math.abs(x-p.x)<p.rx && Math.abs(y)<p.ry)
+  const pad=e.pointerType==='touch'?20:0
+  let hit=-1,distance=Infinity
+  surface.hits.forEach((p,i)=>{
+    const dx=Math.abs(x-p.x)
+    if(dx<Math.max(pad,p.rx) && Math.abs(y)<Math.max(pad,p.ry) && dx<distance){
+      hit=i
+      distance=dx
+    }
+  })
   select(hit===focusPart?-1:hit)
 })
-addEventListener('resize',()=>{
+new ResizeObserver(()=>{
   if(!lab.open)return
   measure()
   wake()
-})
+}).observe(area)
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)assets?.movie?.pause()
   else wake()

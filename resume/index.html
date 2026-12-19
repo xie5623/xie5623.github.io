@@ -2,7 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
 <title>解宇航 · 个人简历</title>
 <meta name="description" content="西北工业大学飞行器动力专业 2028 届本科生解宇航的中英双语简历，含教育背景、项目经历与专业技能。">
 <link rel="canonical" href="https://xyhnwpu.space/resume/">
@@ -81,9 +88,9 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
 .cv main header p{font-size:10.5pt}
 .cv main a{color:inherit}
 </style>
-<link rel="stylesheet" href="resume.css">
-<link rel="stylesheet" href="../assets/site.css">
-<script defer src="../assets/site.js" data-page="resume" data-root="../"></script>
+<link rel="stylesheet" href="resume.css?v=m1220">
+<link rel="stylesheet" href="../assets/site.css?v=m1220">
+<script defer src="../assets/site.js?v=m1220" data-page="resume" data-root="../"></script>
 </head>
 <body class="subpage cv">
 <main class="rail">

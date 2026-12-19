@@ -88,3 +88,36 @@ body.subpage{margin:0;min-height:100svh;background:linear-gradient(116deg,#fbfdf
  #sitebar .contact-link{padding:0 11px}
 }
 @media print{#sitebar,#sitefoot{display:none!important}}
+@media screen and (max-width:980px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ :root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--nav-h:calc(68px + var(--safe-top))}
+ #sitebar{padding-top:var(--safe-top)}
+ #sitebar .rail{width:min(90%,calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 24px))}
+ #sitefoot .rail{padding-bottom:calc(18px + var(--safe-bottom))}
+ .subpage .back,.subpage .next a,.subpage .quiet-action,.subpage .sub-action{min-height:44px;align-content:center}
+ .subpage .back{display:inline-flex;margin-block:14px}
+ .subpage .next{gap:6px 12px;padding:18px 0 28px}
+}
+@media screen and (max-width:800px){
+ #sitebar .contact-link{height:41px}
+ #sitebar.is-open nav{max-height:calc(100dvh - var(--nav-h));overflow:auto;overscroll-behavior:contain;padding-bottom:calc(14px + var(--safe-bottom))}
+ #sitebar.is-open nav a{height:48px;border-bottom:1px solid #d9e5f2aa}
+ #sitebar.is-open nav a:last-child{border:0}
+ #sitebar.is-open nav a[aria-current]:after{display:block;height:7px;width:7px;border-radius:50%;right:6px;top:calc(50% - 3.5px)}
+ #menu{touch-action:manipulation}
+}
+@media screen and (max-width:800px) and (prefers-reduced-motion:no-preference){
+ #sitebar.is-open nav{animation:open-nav .28s var(--sky-ease)}
+ @keyframes open-nav{from{opacity:0;transform:translate(-50%,-8px)}}
+}
+@media screen and (max-width:540px) and (max-height:735px){
+ :root{--nav-h:calc(58px + var(--safe-top))}
+ #sitebar .contact-link{height:38px}
+}
+@media screen and (orientation:landscape) and (max-height:540px) and (max-width:980px){
+ :root{--nav-h:calc(52px + var(--safe-top))}
+ #sitebar .logotype{font-size:16px}
+ #sitebar .contact-link{height:36px}
+ .subpage main.rail,.subpage #sitefoot .rail{width:min(89%,calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 30px))}
+ #sitebar.is-open nav{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;padding-inline:10vw}
+}

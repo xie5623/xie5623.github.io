@@ -75,3 +75,12 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
   .cv .profile h1{font-size:43px}
  }
 }
+@media screen and (max-width:760px){
+ .profile-art{width:min(41%,140px);top:0;right:-1%}
+ .cv-actions .quiet-action,.cv a.sub-action,.cv aside a,.cv .to-project{display:inline-flex;align-items:center;min-height:44px}
+ .cv aside{margin-top:6px;gap:0 14px}
+ .cv aside a{border:0;padding:0}
+ .cv .to-project{gap:6px}
+ .cv h3 .to-project+span{margin-top:0}
+ .cv .profile{padding-bottom:20px}
+}

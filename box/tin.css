@@ -46,3 +46,12 @@ body{padding-top:var(--nav-h);background:radial-gradient(ellipse at 67% 36%,#dce
  .lead,.hero p{font-size:14px}
  .box .lid .side{display:none}
 }
+@media screen and (max-width:980px){
+ .desk{padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right));padding-bottom:max(30px,env(safe-area-inset-bottom))}
+ .tin-foot a{display:inline-flex;min-height:44px;align-items:center}
+}
+@media screen and (max-width:365px){
+ .tray{padding:10px 8px}
+ .tray .toy{padding:14px 5px 14px 67px}
+ .toy .plate{left:6px;width:46px;height:46px}
+}

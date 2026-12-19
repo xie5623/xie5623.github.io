@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
 <title>铁皮盒 · 解宇航</title>
 <meta name="description" content="解宇航的铁皮盒，收着觅途美食平台和逐句抄写助手。">
 <meta name="author" content="解宇航">
@@ -316,9 +323,9 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
-<link rel="stylesheet" href="../assets/site.css">
-<script defer src="../assets/site.js" data-page="box" data-root="../"></script>
-<link rel="stylesheet" href="tin.css">
+<link rel="stylesheet" href="../assets/site.css?v=m1220">
+<script defer src="../assets/site.js?v=m1220" data-page="box" data-root="../"></script>
+<link rel="stylesheet" href="tin.css?v=m1220">
 </head>
 <body>
 

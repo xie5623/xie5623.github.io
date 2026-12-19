@@ -2,13 +2,20 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
 <meta name="robots" content="noindex">
 <title>页面未找到 · 解宇航</title>
 <script>if(location.protocol!=='file:')document.head.appendChild(Object.assign(document.createElement('base'),{href:'/'}))</script>
 <link rel="icon" href="assets/wing.svg">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=m1220">
+<script defer src="assets/site.js?v=m1220"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 40%,#d6e9ff,transparent 60%),#f7faff;color:#0a1d3a;font:16px/1.7 Arial,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center}
