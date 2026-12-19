@@ -2,19 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://xyhnwpu.space/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://xyhnwpu.space/portfolio/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://xyhnwpu.space/resume/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://xyhnwpu.space/box/</loc>
     <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://xyhnwpu.space/portfolio/projects/tianshan-wind/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://xyhnwpu.space/portfolio/projects/combined-cycle/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://xyhnwpu.space/portfolio/projects/gas-dynamics/</loc>
@@ -30,7 +38,7 @@
   </url>
   <url>
     <loc>https://xyhnwpu.space/portfolio/projects/ros-hydrogel/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://xyhnwpu.space/Copying-Assistant/</loc>

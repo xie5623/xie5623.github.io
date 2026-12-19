@@ -11,7 +11,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 }
 </script>
 <title>解宇航 · 个人简历</title>
-<meta name="description" content="西北工业大学飞行器动力专业 2028 届本科生解宇航的中英双语简历，含教育背景、项目经历与专业技能。">
+<meta name="description" content="西北工业大学飞行器动力专业 2028 届本科生解宇航的中英双语简历，含风场尾流分析、联合循环电站出力估计、气体动力学计算与专业技能。">
 <link rel="canonical" href="https://xyhnwpu.space/resume/">
 <link rel="icon" href="../assets/wing.svg">
 <style media="print">
@@ -88,7 +88,7 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
 .cv main header p{font-size:10.5pt}
 .cv main a{color:inherit}
 </style>
-<link rel="stylesheet" href="resume.css?v=m1220">
+<link rel="stylesheet" href="resume.css?v=energy1">
 <link rel="stylesheet" href="../assets/site.css?v=m1220">
 <script defer src="../assets/site.js?v=m1220" data-page="resume" data-root="../"></script>
 </head>
@@ -103,8 +103,8 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
   </div>
   <header class="profile appear">
     <div class="profile-art" aria-hidden="true"><img src="../assets/jet/reveal.webp" alt=""></div>
-    <div lang="zh-CN"><h1>解宇航</h1><b class="subtitle">西北工业大学 · 飞行器动力专业</b><p>2028 届本科生 · 实习与校招 · 西安</p></div>
-    <div lang="en"><h1>Yuhang Xie</h1><b class="subtitle">Northwestern Polytechnical University</b><p>Class of 2028 · Seeking internships and entry-level roles · Xi’an</p></div>
+    <div lang="zh-CN"><h1>解宇航</h1><b class="subtitle">西北工业大学 · 飞行器动力专业</b><p>2028 届本科生 · 能源与动力方向 · 实习与校招 · 西安</p></div>
+    <div lang="en"><h1>Yuhang Xie</h1><b class="subtitle">Northwestern Polytechnical University</b><p>Class of 2028 · Energy and propulsion · Xi’an</p></div>
     <aside><a href="mailto:xie5623@outlook.com">xie5623@outlook.com</a><a href="https://github.com/xie5623">github.com/xie5623</a><a href="https://xyhnwpu.space/">xyhnwpu.space</a></aside>
   </header>
   <div lang="zh-CN" class="cv-grid appear">
@@ -115,37 +115,50 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
     </section>
     <section class="sky-panel"><h2>项目经历</h2>
       <article>
-        <h3><a class="to-project" href="../portfolio/projects/gas-dynamics/index.html" aria-label="气体动力学计算系统">气体动力学计算系统 <i aria-hidden="true">↗</i></a><span>课程项目 · 2026.12</span></h3>
+        <h3><a class="to-project" href="../portfolio/projects/tianshan-wind/index.html">天山风场阵列比选 <i aria-hidden="true">↗</i></a><span>个人项目 · AI 辅助 · 2026.12</span></h3>
         <ul>
-          <li>用 Python 和 PySide6 将气动函数查询、斜激波、摩擦管流、锥形流场等七个计算模块整合到桌面程序，统一输入校验、绘图与结果表，打包为可离线运行的 Windows 应用。</li>
-          <li>实现十个气动参数间的正算与反查。对存在双解的函数，分别提供亚声速和超声速分支，在曲线上标注所选工况。通过 1,216 项网格校验，检查公式恒等关系与正反算一致性。</li>
+          <li>以新疆达坂城为场景，为 12 台 5 MW 风机设计假想阵列。结合 ERA5 逐小时风况与地形高程，用 Jensen 型尾流模型比较 36 种朝向。</li>
+          <li>针对风向偏差和尾流扩张系数设置 9 种情景。在 2019 和 2020 年共 18 组回放中，逆时针转 10° 的方案相对原阵列的模拟年发电量增幅最低为 5.22%。</li>
         </ul>
       </article>
       <article>
-        <h3><a class="to-project" href="../portfolio/projects/quiz-buzzer/index.html" aria-label="六路竞赛抢答器">六路竞赛抢答器 <i aria-hidden="true">↗</i></a><span>独立完成 · 2026.07</span></h3>
+        <h3><a class="to-project" href="../portfolio/projects/combined-cycle/index.html">联合循环电站出力估计 <i aria-hidden="true">↗</i></a><span>个人项目 · AI 辅助 · 2026.12</span></h3>
         <ul>
-          <li>基于 STC90C51 设计电路，用 C 语言实现六路按键输入、30 秒倒计时、首个有效按键锁存、数码管动态显示和超时报警。</li>
-          <li>将抢答流程划分为空闲、倒计时、已抢答和超时四个状态。用 Keil 编译，经 Proteus 联合仿真后在实物板上验证抢答判定与计时逻辑。</li>
+          <li>对 UCI 电站数据去重，按气温分组划分 9,527 条记录，对比线性回归与梯度提升树，评估排汽真空读数对满负荷净功率估计的影响。</li>
+          <li>在 1,948 条留出记录上，四变量树模型平均绝对误差为 2.66 MW，较线性回归降低 25.7%。另做高温外推测试，734 条记录平均高估 1.81 MW。</li>
         </ul>
       </article>
       <article>
-        <h3><a class="to-project" href="../portfolio/projects/cricket-metal-model/index.html" aria-label="不锈钢蟋蟀拼装模型">不锈钢蟋蟀拼装模型 <i aria-hidden="true">↗</i></a><span>建模与虚拟装配 · 2026</span></h3>
+        <h3><a class="to-project" href="../portfolio/projects/gas-dynamics/index.html">气体动力学计算系统 <i aria-hidden="true">↗</i></a><span>课程项目 · 2026.12</span></h3>
         <ul>
-          <li>面向 1 mm 厚 304 不锈钢板的电火花线切割工艺，与团队将模型拆分为 13 种规格、共 28 个平板零件，通过三种规格的关节件实现无胶插接。</li>
-          <li>使用 SolidWorks 完成参数化建模、虚拟装配和干涉检查，使用 AutoCAD 输出加工轮廓。已完成设计验证，待首件试切。</li>
+          <li>用 Python 和 PySide6 整合斜激波、锥形流场等 7 个模块，实现 10 个气动参数的正算与反查。通过 1,216 项网格校验，核对公式恒等关系和正反算一致性。</li>
         </ul>
       </article>
       <article>
-        <h3><a class="to-project" href="../portfolio/projects/ros-hydrogel/index.html" aria-label="壳聚糖基 ROS 响应性递药水凝胶">壳聚糖基 ROS 响应性递药水凝胶 <i aria-hidden="true">↗</i></a><span>国家级大创成员 · 2026.06 结题</span></h3>
-        <ul><li>参与水凝胶制备、性能表征和实验记录，研究材料对活性氧的响应。项目结题成绩为良好。</li></ul>
+        <h3><a class="to-project" href="../portfolio/projects/cricket-metal-model/index.html">不锈钢蟋蟀拼装模型 <i aria-hidden="true">↗</i></a><span>建模与装配验证 · 2026</span></h3>
+        <ul>
+          <li>与团队将模型拆分为 13 种规格、共 28 个平板件。使用 SolidWorks 完成参数化建模与干涉检查，用 AutoCAD 输出线切割轮廓，待首件试切。</li>
+        </ul>
+      </article>
+      <article>
+        <h3><a class="to-project" href="../portfolio/projects/quiz-buzzer/index.html">六路竞赛抢答器 <i aria-hidden="true">↗</i></a><span>独立完成 · 2026.07</span></h3>
+        <ul>
+          <li>基于 STC90C51 设计电路，用 C 实现首个有效按键锁存、30 秒倒计时和超时报警。经 Proteus 仿真后，在实物板上验证判定与计时逻辑。</li>
+        </ul>
+      </article>
+      <article>
+        <h3><a class="to-project" href="../portfolio/projects/ros-hydrogel/index.html">ROS 响应性递药水凝胶 <i aria-hidden="true">↗</i></a><span>国家级大创成员 · 2026.06 结题</span></h3>
+        <ul>
+          <li>参与壳聚糖基水凝胶制备、性能表征与实验记录，研究材料对活性氧的响应。项目结题成绩为良好。</li>
+        </ul>
       </article>
     </section>
     <section class="sky-panel"><h2>专业技能</h2>
       <dl>
         <div><dt>工程计算</dt><dd>Python、NumPy、Matplotlib，数值求解、参数反查与曲线可视化。</dd></div>
-        <div><dt>机械设计</dt><dd>SolidWorks 三维建模与装配验证，AutoCAD 工程制图。</dd></div>
-        <div><dt>嵌入式开发</dt><dd>C 语言、Keil、Proteus，单片机编程、软硬件联合仿真与实物调试。</dd></div>
-        <div><dt>网页开发</dt><dd>搭建个人主页、作品集与双语简历网站，使用 GitHub Pages 发布。</dd></div>
+        <div><dt>数据分析</dt><dd>scikit-learn，回归模型对比、分组验证与误差分析。</dd></div>
+        <div><dt>机械设计</dt><dd>SolidWorks 参数化建模与装配验证，AutoCAD 工程制图。</dd></div>
+        <div><dt>嵌入式</dt><dd>C 语言、Keil、Proteus，单片机编程、联合仿真与实物调试。</dd></div>
       </dl>
     </section>
   </div>
@@ -157,37 +170,50 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
     </section>
     <section class="sky-panel"><h2>Selected projects</h2>
       <article>
-        <h3><a class="to-project" href="../portfolio/projects/gas-dynamics/index.html" aria-label="Gas Dynamics Calculator">Gas Dynamics Calculator <i aria-hidden="true">↗</i></a><span>Course project · Dec 2026</span></h3>
+        <h3><a class="to-project" href="../portfolio/projects/tianshan-wind/index.html">Tianshan Wind Farm Layout Study <i aria-hidden="true">↗</i></a><span>AI-assisted project · Dec 2026</span></h3>
         <ul>
-          <li>Combined seven Python modules, including oblique shocks, frictional duct flow and conical flow, into an offline PySide6 application for Windows with shared input checks, plots and result tables.</li>
-          <li>Implemented forward and inverse calculations for ten flow parameters. Users can select subsonic or supersonic solutions and locate the operating point on a curve. Verified identities and round trips with 1,216 checks across a grid of inputs.</li>
+          <li>Compared 36 orientations of a hypothetical 12-turbine, 60 MW array in Dabancheng using hourly ERA5 winds, terrain elevations and a Jensen wake model.</li>
+          <li>Tested nine combinations of wind direction bias and wake expansion. In 18 simulations using 2019 and 2020 weather, rotating the layout 10° counterclockwise increased modeled energy by at least 5.22% over the baseline.</li>
         </ul>
       </article>
       <article>
-        <h3><a class="to-project" href="../portfolio/projects/quiz-buzzer/index.html" aria-label="Six-player quiz buzzer">Six-player quiz buzzer <i aria-hidden="true">↗</i></a><span>Individual project · Jul 2026</span></h3>
+        <h3><a class="to-project" href="../portfolio/projects/combined-cycle/index.html">Combined-Cycle Plant Output Estimation <i aria-hidden="true">↗</i></a><span>AI-assisted project · Dec 2026</span></h3>
         <ul>
-          <li>Designed an STC90C51 circuit and wrote C firmware to latch the first valid response, run a 30-second countdown, drive an LED display and sound a timeout alarm.</li>
-          <li>Separated idle, countdown, response and timeout logic into four states. Built the firmware in Keil, simulated the circuit in Proteus and tested timing and lockout on a physical board.</li>
+          <li>Grouped 9,527 UCI records by temperature to compare linear regression and gradient boosting for full-load net power estimation, with and without exhaust vacuum as an input.</li>
+          <li>The four-input tree model achieved a mean absolute error of 2.66 MW on 1,948 held-out records, 25.7% below linear regression. A separate extrapolation test on 734 hot-weather records showed a mean overestimate of 1.81 MW.</li>
         </ul>
       </article>
       <article>
-        <h3><a class="to-project" href="../portfolio/projects/cricket-metal-model/index.html" aria-label="Interlocking steel cricket model">Interlocking steel cricket model <i aria-hidden="true">↗</i></a><span>CAD and assembly verification · 2026</span></h3>
+        <h3><a class="to-project" href="../portfolio/projects/gas-dynamics/index.html">Gas Dynamics Calculator <i aria-hidden="true">↗</i></a><span>Course project · Dec 2026</span></h3>
         <ul>
-          <li>Worked with a team to design 28 flat parts in 13 distinct shapes for wire EDM from 1 mm stainless steel sheet. Three joint sizes connect the body and legs without adhesives.</li>
-          <li>Created parametric parts in SolidWorks, checked the virtual assembly for interference and prepared cutting profiles in AutoCAD. The first trial cut is pending.</li>
+          <li>Integrated seven modules in Python and PySide6. Implemented forward and inverse calculations for ten flow parameters and ran 1,216 checks on identities and round trips.</li>
         </ul>
       </article>
       <article>
-        <h3><a class="to-project" href="../portfolio/projects/ros-hydrogel/index.html" aria-label="ROS-responsive chitosan hydrogel">ROS-responsive chitosan hydrogel <i aria-hidden="true">↗</i></a><span>Team member · Jun 2026</span></h3>
-        <ul><li>Contributed to material preparation, characterization and experimental records for a national undergraduate research project on drug delivery. The project received a “Good” rating at final review.</li></ul>
+        <h3><a class="to-project" href="../portfolio/projects/cricket-metal-model/index.html">Interlocking Steel Cricket Model <i aria-hidden="true">↗</i></a><span>CAD and assembly · 2026</span></h3>
+        <ul>
+          <li>Modeled 28 parts in 13 shapes with a team. Checked the virtual assembly in SolidWorks and prepared wire EDM profiles in AutoCAD. The first trial cut is pending.</li>
+        </ul>
+      </article>
+      <article>
+        <h3><a class="to-project" href="../portfolio/projects/quiz-buzzer/index.html">Six-Player Quiz Buzzer <i aria-hidden="true">↗</i></a><span>Individual project · Jul 2026</span></h3>
+        <ul>
+          <li>Designed an STC90C51 circuit and wrote C firmware for first-response lockout, a 30-second timer and an alarm. Verified timing in Proteus and on hardware.</li>
+        </ul>
+      </article>
+      <article>
+        <h3><a class="to-project" href="../portfolio/projects/ros-hydrogel/index.html">ROS-Responsive Hydrogel <i aria-hidden="true">↗</i></a><span>Research team · Jun 2026</span></h3>
+        <ul>
+          <li>Helped prepare and characterize chitosan hydrogels and recorded experiments for a national undergraduate research project. The project received a “Good” rating.</li>
+        </ul>
       </article>
     </section>
     <section class="sky-panel"><h2>Technical skills</h2>
       <dl>
-        <div><dt>Computation</dt><dd>Python, NumPy and Matplotlib for numerical analysis and plotting.</dd></div>
-        <div><dt>CAD</dt><dd>SolidWorks for 3D parts and assemblies, AutoCAD for engineering drawings.</dd></div>
-        <div><dt>Embedded</dt><dd>C, Keil and Proteus for firmware development, simulation and board testing.</dd></div>
-        <div><dt>Web</dt><dd>Built and published a personal site, portfolio and bilingual résumé on GitHub Pages.</dd></div>
+        <div><dt>Computation</dt><dd>Python, NumPy and Matplotlib for numerical analysis and visualization.</dd></div>
+        <div><dt>Data analysis</dt><dd>Regression and model evaluation with scikit-learn.</dd></div>
+        <div><dt>CAD</dt><dd>SolidWorks for parts and assemblies, AutoCAD for engineering drawings.</dd></div>
+        <div><dt>Embedded</dt><dd>C, Keil and Proteus for firmware, simulation and board testing.</dd></div>
       </dl>
     </section>
   </div>

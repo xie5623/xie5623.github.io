@@ -84,3 +84,35 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
  .cv h3 .to-project+span{margin-top:0}
  .cv .profile{padding-bottom:20px}
 }
+@media screen {
+ .cv-grid{grid-template-rows:auto 1fr}
+ .cv .to-project{color:var(--sky-ink)}
+ .cv .to-project i{white-space:nowrap}
+ .cv .profile{padding-bottom:42px}
+ .cv .profile p{max-width:58%}
+ .cv article h3{align-items:baseline}
+ :lang(en) .cv-grid .to-project{letter-spacing:-.02em}
+}
+@media screen and (max-width:760px){
+ .cv .profile p{max-width:100%}
+ .cv .profile{padding-bottom:20px}
+}
+@media print {
+ body.subpage.cv{font-size:10.8pt;line-height:1.61}
+ body.cv main.rail{width:210mm;padding:13mm 15mm 7mm}
+ .cv main header{padding-bottom:15px}
+ .cv main header h1{font-size:27pt;margin-bottom:5px}
+ .cv main header p,.cv main aside{font-size:10pt}
+ .cv main h2{font-size:13pt;margin:16px 0 9px}
+ .cv main h3{font-size:11.8pt;line-height:1.5;align-items:baseline;margin:0 0 2px}
+ .cv main h3 span{font-size:9.6pt;white-space:nowrap}
+ .cv main li{margin-top:2px}
+ .cv article+article{margin-top:14px}
+ .cv dl>div{margin-top:2px}
+ .cv dt{min-width:4.4em}
+ html[lang=en] .cv main.rail{font-size:10.4pt;line-height:1.52}
+ html[lang=en] .cv dt{min-width:6.55em}
+ .cv .to-project{color:#14447b}
+ .cv .to-project:after{content:' ↗';color:#125bfa;font-size:9pt}
+ .cv main article{break-inside:avoid}
+}
