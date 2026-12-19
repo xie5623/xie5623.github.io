@@ -31,7 +31,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
     background-size:42px 42px;background-position:center;
     mask-image:radial-gradient(ellipse 50% 62%,#000,transparent)
   }
-  #preflight .start-mark{text-align:center;animation:start-in .28s .2s both}
+  #preflight .start-mark{text-align:center;animation:start-in .28s both}
   #preflight svg{display:block;width:clamp(164px,31vmin,254px);max-width:64vw;margin:0 auto 17px;overflow:visible}
   #preflight .blades,#preflight .rim{transform-origin:120px 120px;animation:start-turn 5.6s linear infinite}
   #preflight .rim{animation-duration:2.8s;animation-direction:reverse}
@@ -115,9 +115,9 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
   if(location.hash && location.hash!=='#home')return splash.remove()
   const root=document.documentElement
   const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches
-  const start=performance.now()
   root.classList.add('starting')
   splash.classList.add('active')
+  const minimumDisplay=new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,1500)))
   function reveal(){
     if(!root.classList.contains('starting'))return
     clearTimeout(limit)
@@ -131,7 +131,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
       image.addEventListener('load',()=>fallback.remove(),{once:true})
       return splash.remove()
     }
-    if(performance.now()-start<200 || reduceMotion)return splash.remove()
+    if(reduceMotion)return splash.remove()
     splash.setAttribute('aria-hidden','true')
     splash.classList.add('leaving')
     setTimeout(()=>splash.remove(),450)
@@ -151,7 +151,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
   document.addEventListener('DOMContentLoaded',async()=>{
     const engine=document.querySelector('#fan img')
     const logo=document.querySelector('#sitebar img')
-    await Promise.allSettled([engine.decode(),logo?.decode(),strip?.decode(),document.fonts.ready])
+    await Promise.allSettled([minimumDisplay,engine.decode(),logo?.decode(),strip?.decode(),document.fonts.ready])
     requestAnimationFrame(reveal)
   })
 })()
