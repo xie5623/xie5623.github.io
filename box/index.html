@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>铁皮盒 · 解宇航</title>
+<meta name="description" content="解宇航的铁皮盒，收着觅途美食平台和逐句抄写助手。">
+<meta name="author" content="解宇航">
+<meta name="theme-color" content="#f6faff">
+<link rel="canonical" href="https://xyhnwpu.space/box/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="解宇航 · 工程项目与个人简历">
+<meta property="og:title" content="铁皮盒 · 解宇航">
+<meta property="og:description" content="一张美食地图，一个逐句抄写的小工具。">
+<meta property="og:url" content="https://xyhnwpu.space/box/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="铁皮盒 · 解宇航">
+<meta name="twitter:description" content="一张美食地图，一个逐句抄写的小工具。">
+<link rel="icon" href="../assets/wing.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "铁皮盒",
+  "description": "解宇航的两个小作品，觅途美食平台和逐句抄写助手。",
+  "url": "https://xyhnwpu.space/box/",
+  "isPartOf": { "@type": "WebSite", "name": "解宇航 · 工程项目与个人简历", "url": "https://xyhnwpu.space/" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "觅途 · 美食平台", "url": "https://xyhnwpu.space/mitu/" },
+      { "@type": "ListItem", "position": 2, "name": "逐句抄写助手", "url": "https://xyhnwpu.space/Copying-Assistant/" }
+    ]
+  }
+}
+</script>
+<script>
+  /* 页面默认是「合着」的盒子；脚本没跑起来或用户不要动效时，直接显示打开的样子 */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-closed');
+</script>
+<style>
+  @media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
+  :root {
+    --desk: #2a211b;
+    --paper: #fbf7ee;
+    --ink: #231d17;
+    --ink-2: #5b5145;
+    --muted: #8c8170;
+    --red: #c8102e;
+    --blue: #1f3f9c;
+    --teal: #1d5b5c;
+    --tin: #1d5b5c;
+    --gold: #caa455;
+    --gold-2: #e3c77c;
+    --hi: rgba(255, 214, 10, .6);
+    --lid-rot: -1.4deg;
+    --lid-w: min(880px, 100% + 40px); /* 盒盖比盒身宽一圈 */
+    --cap: 12px;                       /* 合上时盒盖四周多盖出去多少 */
+    --lid-overlap: clamp(8px, 1.8vw, 20px); /* 打开后盒盖下沿压进盒身多少 */
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "Courier Prime", "Courier New", "Noto Serif SC", monospace;
+    --hand: "Long Cang", "KaiTi", "STKaiti", "Kaiti SC", cursive;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; } /* 星屑飞出去时别把页面撑出横向滚动条 */
+  body {
+    font-family: var(--serif); color: var(--ink); min-height: 100dvh; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(1100px 700px at 18% -10%, rgba(255, 214, 170, .16), transparent 60%),
+      radial-gradient(900px 700px at 100% 110%, rgba(0, 0, 0, .45), transparent 60%),
+      repeating-linear-gradient(92deg, rgba(255, 255, 255, .018) 0 2px, transparent 2px 9px),
+      var(--desk);
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid #ffd60a; outline-offset: 3px; }
+
+  /* ───── 舞台 ───── */
+  .desk { max-width: 1040px; margin: 0 auto; padding: clamp(26px, 5vw, 56px) clamp(12px, 3vw, 40px) clamp(48px, 8vw, 110px); }
+  .stage { position: relative; }
+  .lead { text-align: center; color: #cdbfa8; font-size: clamp(.9rem, 1.6vw, 1.02rem); letter-spacing: .1em; line-height: 1.8; margin: 0 auto clamp(24px, 4vw, 42px); }
+  .is-closed .lead { opacity: 0; margin-bottom: calc(-1 * var(--lead-box)); }
+
+  /* ───── 盒盖的位置：打开时盒盖靠在这里；合着时这里放引子和按钮 ───── */
+  .lid-slot { position: relative; width: var(--lid-w); height: var(--slot-h); margin: 0 auto; }
+  .is-closed .lid-slot { height: var(--hero-h); }
+  .hero {
+    position: absolute; left: 0; right: 0; top: 0; z-index: 4; visibility: hidden; opacity: 0;
+    display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 2vw, 22px); text-align: center;
+  }
+  .is-closed .hero { visibility: visible; opacity: 1; }
+  .hero p {
+    max-width: 17em; color: #f1e7d3; font-size: clamp(1.1rem, 2.3vw, 1.8rem); font-weight: 700;
+    letter-spacing: .1em; line-height: 1.6; text-wrap: balance;
+  }
+  .hero .hint { font-family: var(--hand); font-size: 1.25rem; color: var(--gold-2); letter-spacing: .06em; transform: rotate(-2deg); }
+
+  .opener {
+    position: relative; appearance: none; border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 13px 30px 13px 18px; border-radius: 999px;
+    background: linear-gradient(180deg, #fffdf6, #f0e5cc); color: var(--red);
+    font-family: var(--sans); font-size: clamp(.95rem, 1.5vw, 1.08rem); font-weight: 700; letter-spacing: .16em;
+    box-shadow: 0 0 0 3px var(--red), 0 0 0 4.5px rgba(0, 0, 0, .5), inset 0 1px 0 #fff, 0 16px 26px -14px rgba(0, 0, 0, .9);
+    transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .18s ease;
+  }
+  .opener:hover { transform: translateY(-2px) scale(1.03); }
+  .opener:active { transform: translateY(1px) scale(.97); }
+  .opener::before { /* 一圈圈往外荡的提示环 */
+    content: ''; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid var(--red); opacity: 0; pointer-events: none;
+    animation: ring 2.4s cubic-bezier(.2, .6, .3, 1) infinite;
+  }
+  .opener .okey { width: 30px; height: 22px; transform-origin: 0 50%; animation: key-turn 2.4s cubic-bezier(.6, 0, .3, 1) infinite; }
+
+  /* ───── 盒盖：墨绿铁皮、金色卷边、菱格暗纹 ───── */
+  .box { position: relative; width: min(100%, 840px); margin: calc(-1 * var(--lid-overlap)) auto 0; }
+  .lid {
+    position: absolute; left: 0; right: 0; top: calc(var(--lid-overlap) - var(--slot-h)); margin: 0 auto; z-index: 1;
+    width: var(--lid-w); height: var(--slot-h, auto); aspect-ratio: 3.4 / 1;
+    border-radius: 26px; display: grid; place-items: center;
+    background:
+      radial-gradient(130% 130% at 26% -10%, rgba(255, 255, 255, .22), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(227, 199, 124, .11) 0 2px, transparent 2px 15px),
+      repeating-linear-gradient(-45deg, rgba(227, 199, 124, .11) 0 2px, transparent 2px 15px),
+      linear-gradient(180deg, #246b6c, #174749);
+    box-shadow:
+      0 0 0 5px var(--gold), 0 0 0 6px rgba(0, 0, 0, .42),
+      inset 0 0 0 1px rgba(0, 0, 0, .35), inset 0 0 0 6px var(--gold), inset 0 0 0 7px rgba(0, 0, 0, .3),
+      inset 0 18px 30px rgba(255, 255, 255, .10), inset 0 -18px 30px rgba(0, 0, 0, .18),
+      0 30px 50px -26px rgba(0, 0, 0, .8);
+    transform: rotate(var(--lid-rot));
+  }
+  .is-closed .lid {
+    top: calc(-1 * var(--cap)); width: calc(var(--lid-w) + var(--cap) * 2); height: calc(var(--tin-h) + var(--cap) * 2);
+    z-index: 3; transform: rotate(-.6deg); cursor: pointer;
+  }
+  .is-closed:not(.is-busy) .lid { animation: lid-idle 3.6s ease-in-out infinite; }
+  .lid::before { /* 金线内框，圆角比盒盖大，四个角就切出来了 */
+    content: ''; position: absolute; inset: 17px; border: 2px solid rgba(227, 199, 124, .92); border-radius: 36px;
+    box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px rgba(227, 199, 124, .55);
+  }
+  .lid::after { /* 四角金点 */
+    content: ''; position: absolute; inset: 31px; pointer-events: none;
+    background:
+      radial-gradient(circle 5px at 0 0, var(--gold-2) 96%, transparent),
+      radial-gradient(circle 5px at 100% 0, var(--gold-2) 96%, transparent),
+      radial-gradient(circle 5px at 0 100%, var(--gold-2) 96%, transparent),
+      radial-gradient(circle 5px at 100% 100%, var(--gold-2) 96%, transparent);
+  }
+  .shine { position: absolute; inset: 6px; border-radius: 22px; overflow: hidden; pointer-events: none; }
+  .shine::after { /* 盒盖上扫过的一道光 */
+    content: ''; position: absolute; top: -20%; bottom: -20%; left: -45%; width: 34%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .26) 45%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, .26) 55%, transparent);
+    transform: translateX(0) skewX(-18deg);
+  }
+  .is-closed:not(.is-busy) .shine::after { animation: shine 3.6s ease-in-out infinite; }
+  .lid .side {
+    position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap;
+    font-family: var(--mono); font-size: clamp(10px, 1.2vw, 13px); letter-spacing: .32em; color: var(--gold-2);
+  }
+  .lid .side.l { left: clamp(24px, 6%, 56px); }
+  .lid .side.r { right: clamp(24px, 6%, 56px); }
+  .cartouche { /* 盖子正中的椭圆纸签 */
+    position: relative; z-index: 1; width: min(50%, 430px); text-align: center;
+    padding: clamp(16px, 2.6vw, 24px) 24px clamp(13px, 2.2vw, 20px);
+    background: var(--paper); border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--red), inset 0 0 0 6px var(--paper), inset 0 0 0 7.5px var(--red), 0 10px 20px -10px rgba(0, 0, 0, .7);
+  }
+  .cartouche h1 { color: var(--red); font-size: clamp(1.9rem, 5.2vw, 3.1rem); font-weight: 900; letter-spacing: .24em; text-indent: .24em; line-height: 1.2; }
+  .cartouche .rule { display: block; width: 46px; height: 0; border-top: 2px solid var(--red); margin: 6px auto 7px; }
+  .cartouche p { font-family: var(--mono); font-size: clamp(9.5px, 1.1vw, 11.5px); letter-spacing: .18em; color: var(--ink-2); white-space: nowrap; }
+  .seal { /* 封口贴：合着时压在盒盖下沿 */
+    position: absolute; left: 50%; bottom: -24px; z-index: 2; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%;
+    display: none; place-items: center; background: radial-gradient(circle at 35% 30%, #e2334d, var(--red) 58%, #9c0a22);
+    color: #fff3da; font-size: 1.6rem; font-weight: 900; line-height: 1;
+    box-shadow: inset 0 0 0 2px rgba(255, 243, 218, .9), 0 8px 12px -6px rgba(0, 0, 0, .8);
+    outline: 2px dashed rgba(255, 243, 218, .75); outline-offset: 3px;
+    transform: rotate(-8deg);
+  }
+  .is-closed .seal { display: grid; }
+
+  /* ───── 盒身：金卷边 + 墨绿外壁 + 奶油色内衬 ───── */
+  .tin {
+    position: relative; z-index: 2; padding: 11px; border-radius: 30px;
+    background: linear-gradient(135deg, #f3e0ab 0%, #b08d48 20%, #f6e7b6 46%, #9a7a3a 72%, #e9d397 100%);
+    box-shadow:
+      0 -14px 24px -14px rgba(0, 0, 0, .7),
+      0 0 0 5px var(--tin), 0 0 0 6px rgba(0, 0, 0, .45),
+      0 50px 80px -34px rgba(0, 0, 0, .9),
+      inset 0 2px 2px rgba(255, 255, 255, .75), inset 0 -2px 3px rgba(0, 0, 0, .3);
+    transform: rotate(.5deg);
+  }
+  .tray {
+    border-radius: 20px; padding: clamp(20px, 3.4vw, 36px) clamp(14px, 2.6vw, 30px);
+    background:
+      radial-gradient(circle at 1px 1px, rgba(160, 118, 56, .3) 1.1px, transparent 1.5px) 0 0 / 15px 15px,
+      linear-gradient(180deg, #ece0c2, #f8f1df);
+    box-shadow: inset 0 16px 28px -14px rgba(60, 38, 10, .6), inset 0 0 0 1px rgba(60, 38, 10, .3);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px);
+  }
+
+  /* ───── 铁皮玩具牌 ───── */
+  .toy {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 8px 4px 12px; border-radius: 16px; transition: background .2s ease;
+  }
+  .is-closed .toy { opacity: 0; }
+  .toy[href]:hover, .toy[href]:focus-visible { background: rgba(255, 255, 255, .62); }
+  .plate {
+    position: relative; width: clamp(92px, 11.5vw, 124px); aspect-ratio: 1; border-radius: 28%;
+    background: linear-gradient(155deg, rgba(255, 255, 255, .4) 0%, rgba(255, 255, 255, 0) 46%), var(--c);
+    box-shadow:
+      0 0 0 4px #ecdcac, 0 0 0 5.5px rgba(60, 38, 10, .5),
+      inset 0 0 0 3px rgba(0, 0, 0, .16), inset 0 -12px 20px rgba(0, 0, 0, .18),
+      0 16px 18px -12px rgba(60, 38, 10, .8);
+    display: grid; place-items: center; color: var(--fg);
+    transform: rotate(var(--tilt)); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
+  }
+  .plate > svg:first-child { width: 54%; height: 54%; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .28)); }
+  .toy[href]:hover .plate, .toy[href]:focus-visible .plate {
+    transform: translateY(-6px) rotate(0deg) scale(1.06);
+    box-shadow:
+      0 0 0 4px #ecdcac, 0 0 0 5.5px rgba(60, 38, 10, .5),
+      inset 0 0 0 3px rgba(0, 0, 0, .16), inset 0 -12px 20px rgba(0, 0, 0, .18),
+      0 26px 26px -14px rgba(60, 38, 10, .85);
+  }
+  .key { /* 发条钥匙：挂在牌子右侧，鼠标移上去会拧一圈 */
+    position: absolute; left: calc(100% - 3px); top: 50%; width: 30px; height: 22px; margin-top: -11px;
+    transform-origin: 0 50%; transition: transform .55s cubic-bezier(.3, .9, .4, 1); filter: drop-shadow(0 2px 1px rgba(60, 38, 10, .5));
+  }
+  .toy[href]:hover .key, .toy[href]:focus-visible .key { transform: rotate(360deg); }
+  .toy .t { margin-top: 14px; font-size: 1.08rem; font-weight: 700; letter-spacing: .04em; line-height: 1.35; }
+  .toy[href]:hover .t, .toy[href]:focus-visible .t { background: linear-gradient(transparent 62%, var(--hi) 62%); }
+  .toy .t.sweep { background: linear-gradient(transparent 62%, var(--hi) 62%) no-repeat 0 0 / 0% 100%; }
+  .toy .en { margin-top: 3px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .toy .d { margin-top: 9px; font-family: var(--sans); font-size: .84rem; line-height: 1.72; color: var(--ink-2); }
+  .toy .go {
+    margin-top: 10px; display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--sans); font-size: .78rem; font-weight: 700; color: var(--ink); opacity: .5; transition: opacity .2s ease;
+  }
+  .toy .go svg { width: 13px; height: 13px; }
+  .toy[href]:hover .go, .toy[href]:focus-visible .go { opacity: 1; }
+
+  /* ───── 空位：下一个随手做的东西放这里 ───── */
+  .toy.empty { cursor: default; }
+  .slot { width: clamp(92px, 11.5vw, 124px); aspect-ratio: 1; border-radius: 28%; border: 2px dashed #b5a37c; transform: rotate(2deg); }
+  .toy.empty .hand { margin-top: 12px; font-family: var(--hand); font-size: clamp(1.5rem, 2.8vw, 2rem); color: var(--blue); transform: rotate(-4deg); line-height: 1.22; white-space: nowrap; }
+
+  /* ───── 开盒后盒身下面的一句话 + 合上按钮 ───── */
+  .stage-foot { height: calc(var(--note-h) + 26px); padding-top: 26px; overflow: hidden; }
+  .is-closed .stage-foot { height: 0; padding-top: 0; }
+  .note {
+    display: flex; justify-content: center; align-items: center; gap: 8px 18px; flex-wrap: wrap;
+    color: #cdbfa8; font-size: .95rem; letter-spacing: .08em; line-height: 1.7; text-align: center;
+  }
+  .is-closed .note { opacity: 0; pointer-events: none; }
+  .closer {
+    appearance: none; cursor: pointer; padding: 7px 18px; border-radius: 999px;
+    border: 1.5px solid rgba(227, 199, 124, .75); background: transparent; color: var(--gold-2);
+    font-family: var(--sans); font-size: .85rem; font-weight: 700; letter-spacing: .12em;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .closer:hover { background: var(--gold-2); color: var(--desk); transform: translateY(-1px); }
+
+  /* ───── 开盒瞬间的金色星屑和光晕 ───── */
+  .spark {
+    position: absolute; z-index: 6; pointer-events: none; background: var(--sc, #ffd76a);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  }
+  .spark.round { clip-path: circle(50%); }
+  .flash {
+    position: absolute; left: 4%; right: 4%; height: 230px; z-index: 5; pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 247, 210, .96), rgba(255, 214, 10, .42) 42%, transparent 72%);
+  }
+
+  /* ───── 页脚 ───── */
+  .tin-foot {
+    max-width: 840px; margin: 26px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: #b9a892; text-transform: uppercase;
+  }
+  .tin-foot a { font-family: var(--sans); font-weight: 700; letter-spacing: .08em; color: #e6dccb; transition: color .2s ease; }
+  .tin-foot a:hover { color: #fff; }
+  #toy-count { display: inline-block; }
+
+  @keyframes lid-idle {
+    0%, 60%, 100% { transform: rotate(-.6deg) translateY(0); }
+    66% { transform: rotate(-1.4deg) translateY(-3px); }
+    72% { transform: rotate(.3deg) translateY(-1px); }
+    78% { transform: rotate(-1.1deg) translateY(-2px); }
+    84% { transform: rotate(-.4deg) translateY(0); }
+  }
+  @keyframes shine { 0%, 26% { transform: translateX(0) skewX(-18deg); } 56%, 100% { transform: translateX(470%) skewX(-18deg); } }
+  @keyframes ring { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(1.2, 1.55); opacity: 0; } }
+  @keyframes key-turn { 0%, 52% { transform: rotate(0); } 80%, 100% { transform: rotate(360deg); } }
+
+  @media (max-width: 640px) {
+    :root { --lid-rot: -.8deg; --lid-w: 96%; --cap: 10px; }
+    .hero .hint { display: none; }
+    .lid { aspect-ratio: auto; padding: 34px 12px 30px; border-radius: 20px; }
+    .lid::before { inset: 13px; border-radius: 26px; }
+    .lid::after { inset: 25px; }
+    .shine { inset: 5px; border-radius: 16px; }
+    .lid .side { display: none; }
+    .cartouche { width: 80%; }
+    .seal { width: 52px; height: 52px; margin-left: -26px; bottom: -20px; font-size: 1.35rem; }
+    .tin { border-radius: 22px; padding: 8px; }
+    .tray { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 15px; }
+    .toy .t { font-size: 1rem; }
+    .toy .d { font-size: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js" data-page="box" data-root="../"></script>
+<link rel="stylesheet" href="tin.css">
+</head>
+<body>
+
+<main class="desk">
+  <div class="stage" id="stage">
+    <p class="lead" id="lead">一张美食地图，一个逐句抄写的小工具。</p>
+
+    <div class="lid-slot" id="slot">
+      <div class="hero" id="hero">
+        <p>一张美食地图，一个逐句抄写的小工具。</p>
+        <button class="opener" id="opener" type="button"><svg class="okey" viewBox="0 0 30 22" fill="none" stroke="#7a5a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 11h9"/><path d="M10 11c0-5 2.8-8 6.5-8s6.5 3 6.5 8-2.8 8-6.5 8-6.5-3-6.5-8z" fill="#dcb660"/><circle cx="16.5" cy="11" r="2.6" fill="#7a5a1e" stroke="none"/></svg><span>打开铁皮盒</span></button>
+        <span class="hint" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="box" id="box">
+      <div class="lid" id="lid">
+        <i class="shine" aria-hidden="true"></i>
+        <span class="side l" aria-hidden="true">XYHNWPU</span>
+        <div class="cartouche">
+          <img src="../assets/wing.svg" alt="" width="40" height="34"><h1>铁皮盒</h1>
+          <i class="rule" aria-hidden="true"></i>
+          <p>SIDE PROJECTS</p>
+        </div>
+        <span class="side r" aria-hidden="true">.SPACE</span>
+        <span class="seal" id="seal" aria-hidden="true">封</span>
+      </div>
+      <div class="tin" id="tin">
+        <div class="tray" id="tray"></div>
+      </div>
+    </div>
+
+    <div class="stage-foot" id="foot">
+      <p class="note" id="note"><button class="closer" id="closer" type="button">合上盒子</button></p>
+    </div>
+  </div>
+
+  <div class="tin-foot">
+    <a href="../index.html">← 回到主页</a>
+    <span id="toy-count">共 2 件</span>
+    <span>xyhnwpu.space</span>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   铁皮盒 —— 以后新做了小玩具，只需要在 TOYS 里加一项
+   两个链接都指向站内页面
+   color = 铁皮牌子的底色，fg = 牌子上的图标颜色，tilt = 牌子歪的角度
+   icon 可以在 ICONS 里加新图案（48×48 的 SVG 线条画）
+   ============================================================ */
+const TOYS = [
+  { name: '觅途 · 美食平台', en: 'MeToo Food', url: '../mitu/index.html',
+    desc: '在地图上找餐馆，浏览探店笔记和食客点评。',
+    color: '#125bfa', fg: '#fff6df', tilt: '-5deg', icon: 'bowl' },
+  { name: '逐句抄写助手', en: 'Copying Assistant', url: '../Copying-Assistant/index.html',
+    desc: '将 PDF 或 DOCX 拆成短句，按阅读速度逐句播放。',
+    color: '#2178b5', fg: '#fff6df', tilt: '-3deg', icon: 'paper' },
+];
+const S = 'viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const ICONS = {
+  bowl: `<svg ${S}><path d="M5 23h38c0 9.4-7.6 17-19 17S5 32.4 5 23z" fill="currentColor" fill-opacity=".2"/><path d="M17 43h14"/><path d="M12 16c-2-3 2-5 0-9M20 16c-2-3 2-5 0-9"/><path d="M31 21 42 6M35 23 46 12"/></svg>`,
+  paper: `<svg ${S}><path d="M27 5H9a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V23"/><path d="M13 15h11M13 22h9M13 29h5"/><path d="m42 15.5-6.5-6.5-15 15L18.5 32l8-2z" fill="currentColor" fill-opacity=".2"/><path d="m32.5 12 6.5 6.5"/></svg>`,
+};
+const KEY = '<svg class="key" viewBox="0 0 30 22" fill="none" stroke="#7a5a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 11h9"/><path d="M10 11c0-5 2.8-8 6.5-8s6.5 3 6.5 8-2.8 8-6.5 8-6.5-3-6.5-8z" fill="#dcb660"/><circle cx="16.5" cy="11" r="2.6" fill="#7a5a1e" stroke="none"/></svg>';
+const GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const stage = $('stage'), lead = $('lead'), slot = $('slot'), hero = $('hero'), opener = $('opener');
+const box = $('box'), lid = $('lid'), seal = $('seal'), tin = $('tin'), tray = $('tray');
+const foot = $('foot'), note = $('note'), closer = $('closer'), count = $('toy-count');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+try {
+  /* ───── 摆牌子 ───── */
+  TOYS.forEach((t, i) => {
+    const a = document.createElement('a');
+    a.className = 'toy'; a.href = t.url;
+    a.style.setProperty('--c', t.color); a.style.setProperty('--fg', t.fg);
+    a.style.setProperty('--tilt', t.tilt); a.style.setProperty('--i', i);
+    a.innerHTML = `
+      <span class="plate">${ICONS[t.icon]}${KEY}</span>
+      <span class="t">${t.name}</span>
+      <span class="en">${t.en}</span>
+      <span class="d">${t.desc}</span>
+      <span class="go">打开${GO}</span>`;
+    tray.appendChild(a);
+  });
+  const cards = [...tray.children];
+
+  /* ───── 量尺寸：盒盖多高、盒身多高、合着时引子多高 ───── */
+  let M = null, busy = false, isOpen = !root.classList.contains('is-closed'), A = [];
+  const VARS = ['--slot-h', '--tin-h', '--hero-h', '--lead-box', '--note-h'];
+  function measure() {
+    if (busy) return;
+    const wasClosed = root.classList.contains('is-closed');
+    root.classList.remove('is-closed');
+    VARS.forEach(v => stage.style.removeProperty(v));
+    const cs = getComputedStyle(box), ls = getComputedStyle(lead);
+    const m = {
+      slotH: lid.offsetHeight, tinH: tin.offsetHeight, heroH: hero.offsetHeight, noteH: note.offsetHeight, lidW: lid.offsetWidth,
+      leadBox: lead.offsetHeight, leadMb: parseFloat(ls.marginBottom),
+      overlap: -parseFloat(cs.marginTop), cap: parseFloat(cs.getPropertyValue('--cap')),
+      rot: parseFloat(getComputedStyle(lid).getPropertyValue('--lid-rot')) || -1.4,
+    };
+    stage.style.setProperty('--slot-h', m.slotH + 'px');
+    stage.style.setProperty('--tin-h', m.tinH + 'px');
+    stage.style.setProperty('--hero-h', m.heroH + 'px');
+    stage.style.setProperty('--lead-box', m.leadBox + 'px');
+    stage.style.setProperty('--note-h', m.noteH + 'px');
+    if (wasClosed) root.classList.add('is-closed');
+    M = m;
+  }
+
+  /* ───── 小零件 ───── */
+  const tf = (r, sx = 1, sy = 1, ty = 0) => `translateY(${ty}px) scale(${sx}, ${sy}) rotate(${r}deg)`;
+  const px = v => v + 'px';
+  const add = (el, kf, opt) => { const a = el.animate(kf, opt); A.push(a); return a; };
+
+  /* 星屑：从 y（页面坐标）那条线上往四周迸出去 */
+  function burst(y, n, o = {}) {
+    const s = stage.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const colors = o.colors || ['#ffd76a', '#fff3c4', '#e3c77c', '#ffffff', '#ff8a5c'];
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('i');
+      el.className = 'spark' + (Math.random() < .35 ? ' round' : '');
+      const size = (o.size || 15) * (.55 + Math.random() * .95);
+      el.style.cssText = `left:${b.left - s.left + b.width * (.05 + .9 * Math.random())}px;top:${y - s.top}px;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;--sc:${colors[i % colors.length]}`;
+      stage.appendChild(el);
+      const ang = o.flat ? (Math.random() < .5 ? 0 : Math.PI) + (Math.random() - .5) * 1.1 : -Math.PI / 2 + (Math.random() - .5) * 2.5;
+      const dist = (o.dist || 230) * (.3 + Math.random() * .7);
+      const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist + (o.gravity || 0);
+      const r = (Math.random() - .5) * 900;
+      el.animate([
+        { transform: 'translate(0, 0) scale(.2) rotate(0deg)', opacity: 0 },
+        { transform: `translate(${dx * .55}px, ${dy * .6}px) scale(1.25) rotate(${r * .5}deg)`, opacity: 1, offset: .22 },
+        { transform: `translate(${dx}px, ${dy}px) scale(.2) rotate(${r}deg)`, opacity: 0 },
+      ], { duration: (o.life || 950) * (.7 + Math.random() * .6), easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'both' }).onfinish = () => el.remove();
+    }
+  }
+  /* 光晕：盒盖弹起来那一下，从盒口涌出来 */
+  function flash() {
+    const s = stage.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const el = document.createElement('i');
+    el.className = 'flash';
+    el.style.top = (b.top - s.top - 115) + 'px';
+    stage.appendChild(el);
+    el.animate([
+      { opacity: 0, transform: 'scale(.55, .35)' },
+      { opacity: .95, transform: 'scale(1, 1)', offset: .16 },
+      { opacity: 0, transform: 'scale(1.3, 1.6)' },
+    ], { duration: 760, easing: 'ease-out', fill: 'both' }).onfinish = () => el.remove();
+  }
+  function bump(el, base, frames, opt) {
+    return add(el, [{ transform: `translateY(0) rotate(${base}deg)` }, ...frames, { transform: `translateY(0) rotate(${base}deg)` }], opt);
+  }
+
+  /* ───── 打开 ───── */
+  function open() {
+    if (busy || isOpen || !M) return;
+    busy = true; isOpen = true;
+    root.classList.add('is-busy');
+    tin.inert = false;
+    lid.removeAttribute('role'); lid.removeAttribute('tabindex'); lid.removeAttribute('aria-label');
+    if (reduced) return settleOpen();
+
+    const { slotH, tinH, heroH, noteH, leadBox, leadMb, overlap, cap, rot, lidW } = M;
+    const D = 1400, closedH = tinH + cap * 2, closedW = lidW + cap * 2, openTop = overlap - slotH, rise = Math.min(80, slotH * .4);
+
+    /* 盒盖：先被按下去晃两下 → 弹起 → 飞到盒身后上方 → 落回去靠在盒身上 */
+    add(lid, [
+      { offset: 0,   top: px(-cap),              height: px(closedH),      width: px(closedW), transform: tf(-.6),              zIndex: 3, easing: 'cubic-bezier(.3,.7,.4,1)' },
+      { offset: .12, top: px(-cap + 4),          height: px(closedH),      width: px(closedW), transform: tf(-1.5, 1, .985),    zIndex: 3, easing: 'linear' },
+      { offset: .19, top: px(-cap + 2),          height: px(closedH),      width: px(closedW), transform: tf(1.1),              zIndex: 3, easing: 'linear' },
+      { offset: .26, top: px(-cap - 1),          height: px(closedH),      width: px(closedW), transform: tf(-.9),              zIndex: 3, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { offset: .36, top: px(-cap - 54),         height: px(closedH - 12), width: px(closedW), transform: tf(-2.6, 1.03, 1.03), zIndex: 3, easing: 'cubic-bezier(.6,0,.3,1)' },
+      { offset: .60, top: px(openTop - rise),    height: px(slotH - 10),   width: px(lidW),    transform: tf(4),                zIndex: 3, easing: 'steps(1)' },
+      { offset: .61, top: px(openTop - rise + 1), height: px(slotH - 10),  width: px(lidW),    transform: tf(3.9),              zIndex: 1, easing: 'cubic-bezier(.2,.6,.3,1)' },
+      { offset: .80, top: px(openTop - 22),      height: px(slotH - 10),   width: px(lidW),    transform: tf(-2.4),             zIndex: 1, easing: 'cubic-bezier(.5,0,.3,1)' },
+      { offset: .92, top: px(openTop + 4),       height: px(slotH + 4),    width: px(lidW),    transform: tf(-.8),              zIndex: 1, easing: 'cubic-bezier(.3,.6,.4,1)' },
+      { offset: 1,   top: px(openTop),           height: px(slotH),        width: px(lidW),    transform: tf(rot),              zIndex: 1 },
+    ], { duration: D, fill: 'both' });
+
+    /* 引子和按钮先退场，盒盖才飞上来 */
+    add(hero, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-28px)' }], { duration: 300, easing: 'cubic-bezier(.4,0,.8,.4)', fill: 'both' });
+    add(opener, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.9)', opacity: 1, offset: .35 }, { transform: 'scale(.5)', opacity: 0 }], { duration: 240, easing: 'ease-in', fill: 'both' });
+    /* 封口贴被掀飞 */
+    add(seal, [
+      { transform: 'rotate(-8deg) scale(1)', opacity: 1, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: 'rotate(-30deg) scale(1.18) translate(-8px, -14px)', opacity: 1, offset: .32, easing: 'cubic-bezier(.5,0,.8,.4)' },
+      { transform: 'rotate(-80deg) scale(.6) translate(-90px, 110px)', opacity: 0 },
+    ], { duration: 640, fill: 'both' });
+
+    /* 给盒盖腾位置：引子展开，盒盖位变高 */
+    const grow = { duration: D * .62, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both' };
+    add(lead, [{ marginBottom: -leadBox + 'px' }, { marginBottom: leadMb + 'px' }], grow);
+    /* 那句话等盒盖落稳了再浮现，免得被飞起来的盒盖挡住 */
+    add(lead, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 1040, easing: 'ease-out', fill: 'both' });
+    add(slot, [{ height: heroH + 'px' }, { height: slotH + 'px' }], grow);
+
+    /* 盒身被顶了一下 */
+    bump(tin, .5, [{ transform: 'translateY(6px) rotate(.9deg) scale(.992)', offset: .3 }, { transform: 'translateY(-2px) rotate(.3deg)', offset: .7 }], { duration: 480, delay: 470, easing: 'ease-out', fill: 'both' });
+
+    /* 牌子一个个蹦出来 */
+    cards.forEach((c, i) => {
+      const t0 = 840 + i * 120, tilt = parseFloat(c.style.getPropertyValue('--tilt')) || 0;
+      add(c, [
+        { opacity: 0, transform: `translateY(30px) scale(.3) rotate(${tilt + 18}deg)`, easing: 'cubic-bezier(.2,.9,.3,1)' },
+        { opacity: 1, transform: `translateY(-9px) scale(1.09) rotate(${tilt - 3}deg)`, offset: .58, easing: 'cubic-bezier(.4,0,.6,1)' },
+        { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)' },
+      ], { duration: 660, delay: t0, fill: 'both' });
+      const key = c.querySelector('.key');
+      if (key) add(key, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }], { duration: 1150, delay: t0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+      [...c.children].slice(1).forEach((ln, l) => {
+        const hand = ln.classList.contains('hand');
+        add(ln, [
+          { opacity: 0, transform: 'translateY(10px)', ...(hand ? { clipPath: 'inset(-30% 100% -30% 0)' } : {}) },
+          { opacity: 1, transform: 'translateY(0)', ...(hand ? { clipPath: 'inset(-30% -10% -30% 0)' } : {}) },
+        ], { duration: hand ? 760 : 420, delay: t0 + 200 + l * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+      });
+      const t = c.querySelector('.t');
+      if (t) {
+        t.classList.add('sweep');
+        add(t, [{ backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%' }], { duration: 560, delay: t0 + 540, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'both' })
+          .onfinish = () => { t.style.backgroundSize = '100% 100%'; };
+      }
+    });
+
+    /* 件数从 0 数上去 */
+    count.textContent = '共 0 件';
+    TOYS.forEach((_, k) => setTimeout(() => {
+      count.textContent = `共 ${k + 1} 件`;
+      count.animate([{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 280, easing: 'ease-out' });
+    }, 920 + k * 130));
+
+    /* 盒盖下面那句话 */
+    add(foot, [{ height: '0px', paddingTop: '0px' }, { height: noteH + 26 + 'px', paddingTop: '26px' }], { duration: 520, delay: 1450, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'both' });
+    add(note, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 520, delay: 1520, easing: 'ease-out', fill: 'both' });
+
+    setTimeout(() => { burst(box.getBoundingClientRect().top + 6, 28, { dist: 250, gravity: 40 }); flash(); }, 480);
+    setTimeout(settleOpen, 2500);
+  }
+  function settleOpen() {
+    root.classList.remove('is-closed', 'is-busy');
+    A.forEach(a => a.cancel()); A.length = 0;
+    /* 荧光笔不靠 finish 事件：帧一卡就收不到，落地时直接写死 */
+    cards.forEach(c => { const t = c.querySelector('.t'); if (t && t.classList.contains('sweep')) t.style.backgroundSize = '100% 100%'; });
+    count.textContent = `共 ${TOYS.length} 件`;
+    busy = false; measure();
+  }
+
+  /* ───── 合上 ───── */
+  function close() {
+    if (busy || !isOpen || !M) return;
+    busy = true; isOpen = false;
+    root.classList.add('is-closed', 'is-busy');
+    tin.inert = true;
+    lid.setAttribute('role', 'button'); lid.setAttribute('tabindex', '0'); lid.setAttribute('aria-label', '打开铁皮盒');
+    cards.forEach(c => { const t = c.querySelector('.t'); if (t) { t.classList.remove('sweep'); t.style.removeProperty('background-size'); } });
+    count.textContent = '未开封';
+    if (reduced) return settleClose();
+
+    const { slotH, tinH, heroH, noteH, leadBox, leadMb, overlap, cap, rot, lidW } = M;
+    const D = 1150, closedH = tinH + cap * 2, closedW = lidW + cap * 2, openTop = overlap - slotH, rise = Math.min(44, slotH * .2);
+    const n = cards.length;
+
+    add(note, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(10px)' }], { duration: 220, easing: 'ease-in', fill: 'both' });
+    add(foot, [{ height: noteH + 26 + 'px', paddingTop: '26px' }, { height: '0px', paddingTop: '0px' }], { duration: 320, easing: 'ease-in', fill: 'both' });
+    /* 牌子倒着缩回去 */
+    cards.forEach((c, i) => add(c, [
+      { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)', easing: 'cubic-bezier(.5,0,.8,.4)' },
+      { opacity: 0, transform: 'translateY(18px) scale(.4) rotate(-10deg)' },
+    ], { duration: 300, delay: (n - 1 - i) * 70, fill: 'both' }));
+
+    /* 盒盖：先抬起来 → 翻到盒子前面 → 变大 → 落下来盖住 */
+    add(lid, [
+      { offset: 0,   top: px(openTop),            height: px(slotH),        width: px(lidW),    transform: tf(rot),            zIndex: 1, easing: 'cubic-bezier(.5,0,.3,1)' },
+      { offset: .28, top: px(openTop - rise - 4), height: px(slotH - 8),    width: px(lidW),    transform: tf(3),              zIndex: 1, easing: 'steps(1)' },
+      { offset: .29, top: px(openTop - rise - 3), height: px(slotH - 8),    width: px(lidW),    transform: tf(3.1),            zIndex: 3, easing: 'cubic-bezier(.6,0,.4,1)' },
+      { offset: .74, top: px(-cap - 70),          height: px(closedH - 14), width: px(closedW), transform: tf(-3.2),           zIndex: 3, easing: 'cubic-bezier(.6,0,.9,.5)' },
+      { offset: .93, top: px(-cap + 5),           height: px(closedH),      width: px(closedW), transform: tf(.5, 1.012, .99), zIndex: 3, easing: 'cubic-bezier(.3,.7,.4,1)' },
+      { offset: 1,   top: px(-cap),               height: px(closedH),      width: px(closedW), transform: tf(-.6),            zIndex: 3 },
+    ], { duration: D, fill: 'both' });
+
+    const shrink = { duration: D * .55, easing: 'cubic-bezier(.5,0,.4,1)', fill: 'both' };
+    add(lead, [{ marginBottom: leadMb + 'px' }, { marginBottom: -leadBox + 'px' }], shrink);
+    add(lead, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'both' });
+    add(slot, [{ height: slotH + 'px' }, { height: heroH + 'px' }], shrink);
+
+    /* 落地的震动、一圈灰、封口贴拍回去 */
+    bump(tin, .5, [{ transform: 'translateY(8px) rotate(.9deg) scale(.993)', offset: .28 }, { transform: 'translateY(-3px) rotate(.2deg)', offset: .66 }], { duration: 440, delay: D * .93 - 30, easing: 'ease-out', fill: 'both' });
+    setTimeout(() => burst(box.getBoundingClientRect().bottom + 4, 16, { flat: true, dist: 150, size: 10, life: 700, gravity: -14, colors: ['#f1e7d3', '#cdbfa8', '#e3c77c'] }), D * .93 - 10);
+    add(seal, [
+      { transform: 'rotate(-34deg) scale(2.1)', opacity: 0, easing: 'cubic-bezier(.5,0,.7,.4)' },
+      { transform: 'rotate(-8deg) scale(.92)', opacity: 1, offset: .62, easing: 'cubic-bezier(.3,.7,.4,1)' },
+      { transform: 'rotate(-8deg) scale(1)', opacity: 1 },
+    ], { duration: 300, delay: D + 40, fill: 'both' });
+
+    /* 引子和按钮回来 */
+    add(hero, [{ opacity: 0, transform: 'translateY(-22px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 520, delay: D - 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+    add(opener, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.08)', offset: .6 }, { opacity: 1, transform: 'scale(1)' }], { duration: 460, delay: D - 80, easing: 'ease-out', fill: 'both' });
+    setTimeout(settleClose, D + 420);
+  }
+  function settleClose() {
+    root.classList.remove('is-busy');
+    A.forEach(a => a.cancel()); A.length = 0;
+    busy = false; measure();
+  }
+
+  /* ───── 开场：盒子从上面掉到桌上 ───── */
+  function intro() {
+    if (!root.classList.contains('is-closed')) return;
+    add(box, [
+      { transform: 'translateY(-190px) rotate(-5deg)', opacity: 0, easing: 'cubic-bezier(.6,0,.8,.4)' },
+      { transform: 'translateY(0) rotate(1.3deg)', opacity: 1, offset: .62, easing: 'cubic-bezier(.3,.7,.4,1)' },
+      { transform: 'translateY(0) rotate(-.9deg)', offset: .82 },
+      { transform: 'translateY(0) rotate(0deg)' },
+    ], { duration: 860, fill: 'both' });
+    add(hero, [{ opacity: 0, transform: 'translateY(-26px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 620, delay: 560, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+    add(opener, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.08)', offset: .6 }, { opacity: 1, transform: 'scale(1)' }], { duration: 480, delay: 880, easing: 'ease-out', fill: 'both' });
+    setTimeout(() => burst(box.getBoundingClientRect().bottom + 4, 14, { flat: true, dist: 140, size: 10, life: 700, gravity: -12, colors: ['#f1e7d3', '#cdbfa8', '#e3c77c'] }), 520);
+  }
+
+  /* ───── 接线 ───── */
+  const syncLid = () => {
+    if (isOpen) { lid.removeAttribute('role'); lid.removeAttribute('tabindex'); lid.removeAttribute('aria-label'); }
+    else { lid.setAttribute('role', 'button'); lid.setAttribute('tabindex', '0'); lid.setAttribute('aria-label', '打开铁皮盒'); }
+    tin.inert = !isOpen;
+    if (!isOpen) count.textContent = '未开封';
+  };
+  opener.addEventListener('click', open);
+  lid.addEventListener('click', () => { if (!isOpen) open(); });
+  lid.addEventListener('keydown', e => { if (!isOpen && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } });
+  closer.addEventListener('click', close);
+  let raf = 0;
+  const remeasure = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); };
+  window.addEventListener('resize', remeasure);
+  new ResizeObserver(remeasure).observe(tray);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+
+  syncLid();
+  measure();
+  intro();
+} catch (err) {
+  /* 脚本出了岔子就退回「打开着」的样子，至少东西都看得见 */
+  root.classList.remove('is-closed', 'is-busy');
+  console.error(err);
+}
+</script>
+</body>
+</html>

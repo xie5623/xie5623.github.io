@@ -2,27 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://xyhnwpu.space/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://xyhnwpu.space/portfolio/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://xyhnwpu.space/MyResume/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://xyhnwpu.space/resume/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://xyhnwpu.space/fighters-pantheon/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://xyhnwpu.space/box/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://xyhnwpu.space/portfolio/projects/gas-dynamics/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://xyhnwpu.space/portfolio/projects/cricket-metal-model/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://xyhnwpu.space/portfolio/projects/quiz-buzzer/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://xyhnwpu.space/portfolio/projects/ros-hydrogel/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://xyhnwpu.space/Copying-Assistant/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://xyhnwpu.space/mitu/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

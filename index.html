@@ -1,163 +1,175 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>我的网站导览 · xie5623</title>
-<meta name="description" content="我的网站导航 —— 作品集、简历、觅途美食平台、斗士殿堂、逐句抄写助手等全部站点入口。">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>解宇航 · 飞行器动力 | 西北工业大学 2028 届</title>
+<meta name="description" content="解宇航，西北工业大学飞行器动力专业 2028 届本科生。查看气体动力学计算系统、金属拼装模型、六路竞赛抢答器和国家级大创项目，下载求职简历。">
+<meta name="theme-color" content="#f6faff">
 <link rel="canonical" href="https://xyhnwpu.space/">
-<meta name="theme-color" content="#14100c">
+<link rel="icon" href="assets/wing.svg">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="我的网站导览">
-<meta property="og:title" content="我的网站导览 · xie5623">
-<meta property="og:description" content="从这一页出发，去到我所有的网站：作品集、简历、觅途美食平台、斗士殿堂、逐句抄写助手。">
+<meta property="og:title" content="解宇航 · 工程项目与个人简历">
+<meta property="og:description" content="西北工业大学 · 飞行器动力专业 · 2028 届本科生">
 <meta property="og:url" content="https://xyhnwpu.space/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="我的网站导览 · xie5623">
-<meta name="twitter:description" content="从这一页出发，去到我所有的网站。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23ff6b1f'/%3E%3Ccircle cx='50' cy='50' r='28' fill='%231f1a14'/%3E%3C/svg%3E">
-<style>
-  :root {
-    --bg: #14100c;
-    --bg-2: #1b1610;
-    --card: #221b14;
-    --card-hover: #2a2118;
-    --line: #3a2f24;
-    --text: #f5ede2;
-    --muted: #a89a8a;
-    --tomato: #ff6b1f;
-    --red: #e63946;
-    --gold: #d69a2d;
-    --green: #4ec9a0;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { min-height: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-      "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    background:
-      radial-gradient(900px 500px at 90% -10%, rgba(255, 107, 31, 0.10), transparent 60%),
-      radial-gradient(800px 500px at -10% 110%, rgba(230, 57, 70, 0.08), transparent 55%),
-      var(--bg);
-    color: var(--text);
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
-  header { text-align: center; margin-bottom: 2.8rem; }
-  .tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    letter-spacing: 0.25em;
-    color: var(--gold);
-    border: 1px solid rgba(214, 154, 45, 0.35);
-    border-radius: 999px;
-    padding: 0.3em 1.1em;
-    margin-bottom: 1.1rem;
-    text-transform: uppercase;
-  }
-  h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 800; letter-spacing: 0.06em; }
-  .sub { margin-top: 0.8rem; color: var(--muted); font-size: 0.98rem; letter-spacing: 0.05em; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.1rem;
-  }
-  a.card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 1.5rem 1.4rem 1.3rem;
-    color: inherit;
-    text-decoration: none;
-    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  a.card:hover { background: var(--card-hover); transform: translateY(-3px); border-color: #4a3c2d; box-shadow: 0 14px 34px rgba(0,0,0,0.35); }
-  a.card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: var(--accent, var(--tomato));
-    opacity: 0.85;
-  }
-  .card .icon { font-size: 1.7rem; line-height: 1; }
-  .card .name { font-size: 1.12rem; font-weight: 700; letter-spacing: 0.03em; }
-  .card .desc { font-size: 0.86rem; color: var(--muted); line-height: 1.65; flex: 1; }
-  .card .go {
-    font-size: 0.8rem; color: var(--accent, var(--tomato)); font-weight: 600;
-    display: inline-flex; align-items: center; gap: 0.35em;
-  }
-  .card:hover .go .arrow { transform: translateX(3px); }
-  .go .arrow { display: inline-block; transition: transform 0.15s ease; }
-  footer {
-    text-align: center; padding: 1.2rem 1.5rem calc(1.2rem + env(safe-area-inset-bottom));
-    font-size: 0.78rem; color: #6e6355; letter-spacing: 0.15em;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    a.card, .go .arrow { transition: none; }
-    a.card:hover { transform: none; }
-  }
-</style>
+<meta property="og:image" content="https://xyhnwpu.space/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/engine.css">
+<script src="assets/home.js" defer></script>
+<script src="assets/gas.js" defer></script>
+<script src="assets/engine.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js" data-page="home" data-root=""></script>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <span class="tag">xie5623</span>
-    <h1>我的网站导览</h1>
-    <p class="sub">从这一页出发，去到我所有的网站</p>
-  </header>
-
-  <div class="grid">
-    <a class="card" style="--accent: var(--green)" href="https://xyhnwpu.space/portfolio/" target="_blank" rel="noopener">
-      <span class="icon">🧪</span>
-      <span class="name">项目作品集</span>
-      <span class="desc">科研 / 机械设计 / 嵌入式三个真实项目的完整详情页：内容、角色、技术栈、成果与交付材料。</span>
-      <span class="go">进入<span class="arrow">→</span></span>
-    </a>
-
-    <a class="card" style="--accent: var(--gold)" href="https://xyhnwpu.space/MyResume/" target="_blank" rel="noopener">
-      <span class="icon">📄</span>
-      <span class="name">简历 · Resume</span>
-      <span class="desc">我的个人简历，一页纸讲清楚我是谁、会什么、做过什么；中英双语、多套主题。</span>
-      <span class="go">进入<span class="arrow">→</span></span>
-    </a>
-
-    <a class="card" style="--accent: var(--tomato)" href="https://metoo.xyhnwpu.space" target="_blank" rel="noopener">
-      <span class="icon">🍜</span>
-      <span class="name">觅途 · 美食平台</span>
-      <span class="desc">全国性美食发现与社区交流平台：地图找店、真实点评、社区种草讨论，网友共建的烟火气。</span>
-      <span class="go">进入<span class="arrow">→</span></span>
-    </a>
-
-    <a class="card" style="--accent: var(--red)" href="https://xyhnwpu.space/fighters-pantheon/" target="_blank" rel="noopener">
-      <span class="icon">🥊</span>
-      <span class="name">斗士殿堂</span>
-      <span class="desc">街霸6 全角色档案：背景故事、格斗风格、经典招式、角色介绍。</span>
-      <span class="go">进入<span class="arrow">→</span></span>
-    </a>
-
-    <a class="card" style="--accent: #8b9dc3" href="https://xyhnwpu.space/Copying-Assistant/" target="_blank" rel="noopener">
-      <span class="icon">✍️</span>
-      <span class="name">逐句抄写助手</span>
-      <span class="desc">上传 PDF / DOCX 自动分段，方便逐句抄写，支持自动滚动播放。</span>
-      <span class="go">进入<span class="arrow">→</span></span>
-    </a>
-
-    <a class="card" style="--accent: #6ea8fe" href="https://github.com/xie5623/my-projects" target="_blank" rel="noopener">
-      <span class="icon">🗂️</span>
-      <span class="name">项目索引（GitHub）</span>
-      <span class="desc">按时间归档的项目清单与说明，散落在各处的实验、工具与练手项目都在这里。</span>
-      <span class="go">查看<span class="arrow">→</span></span>
-    </a>
+<body id="home">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  <symbol id="pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<a class="skip" href="#projects">跳至项目</a>
+<main>
+<section class="sky" aria-labelledby="name">
+  <div class="mesh"></div>
+  <div class="wrap stage">
+    <div class="intro">
+      <div class="status"><i></i>2028 届本科生<span></span>寻找实习与校招机会</div>
+      <h1 id="name">解宇航<span>.</span></h1>
+      <p class="major">西北工业大学<b>/</b>飞行器动力专业</p>
+      <p class="summary">我用 Python 做气动计算，用 SolidWorks 验证装配，<br class="wide">也从电路图开始，做过一台六路抢答器。</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">查看项目<svg class="icon"><use href="#arrow"/></svg></a>
+        <a class="btn" href="resume/index.html"><svg class="icon"><use href="#pdf"/></svg>个人简历</a>
+      </div>
+    </div>
+    <div class="display" role="group" aria-label="涡扇发动机交互示意图">
+      <svg class="draft" viewBox="0 0 800 580" fill="none" aria-hidden="true">
+        <g transform="translate(258 334) rotate(-16)">
+          <circle r="261" stroke-dasharray="3 7"/><circle r="244"/><circle r="235" stroke-dasharray="1 9.25" stroke-width="6"/>
+          <path d="M-276 0h559M0 -276v552" stroke-dasharray="7 6"/>
+          <path class="orbit" d="M-237-60a244 244 0 0 1 200-181m204 64a244 244 0 0 1 73 135m-44 187a244 244 0 0 1-104 81"/>
+        </g>
+        <path d="M107 63h18m-9-9v18M657 468h18m-9-9v18M749 74h14m-7-7v14M42 478h12m-6-6v12"/>
+      </svg>
+      <svg class="streams" viewBox="0 0 1240 620" fill="none" aria-hidden="true"></svg>
+      <div class="shadow"></div>
+      <div class="airframe" aria-hidden="true">
+        <div class="powerplant active" id="fan"><img fetchpriority="high" src="assets/fan/main.webp" width="1980" height="1210" alt=""><canvas width="480" height="576"></canvas></div>
+        <div class="powerplant" id="jet"><img fetchpriority="low" src="assets/jet/main.webp" width="1980" height="1210" alt=""><canvas width="384" height="448"></canvas></div>
+      </div>
+      <div class="figure-note" aria-live="polite"><span>FIG. 01</span><b>涡扇发动机</b><svg viewBox="0 0 100 54" aria-hidden="true"><path d="M0 0h65l31 48"/><circle cx="96" cy="48" r="3"/></svg></div>
+      <div class="model-tools">
+        <div class="selector" role="group" aria-label="切换发动机">
+          <button data-engine="fan" aria-pressed="true">涡扇</button>
+          <button data-engine="jet" aria-pressed="false">涡喷</button>
+        </div>
+        <button id="split" aria-haspopup="dialog" aria-controls="lab"><svg class="icon"><use href="#layers"/></svg><span>拆解演示</span></button>
+        <button id="motion" aria-label="暂停动画" title="暂停动画"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+    </div>
+    <a href="#projects" class="scroll"><span></span>向下探索</a>
   </div>
-</div>
-
-<footer>XIE5623 · ALL SITES</footer>
+</section>
+<section class="wrap portfolio" id="projects" aria-labelledby="work-title">
+  <div class="heading">
+    <div><p class="tag">Selected projects</p><h2 id="work-title">精选项目</h2></div>
+    <a href="portfolio/index.html" class="line-link">完整作品集<svg class="icon"><use href="#up-right"/></svg></a>
+  </div>
+  <div class="grid">
+    <article class="project">
+      <div class="cover gas"><svg viewBox="0 0 600 320" id="flow" aria-hidden="true"></svg><span>01 / GAS DYNAMICS</span></div>
+      <div class="caption"><h3><a href="portfolio/projects/gas-dynamics/index.html">气体动力学计算系统</a></h3><p>v2.1 · 在线计算与 Windows 桌面版</p><svg class="icon"><use href="#up-right"/></svg></div>
+    </article>
+    <article class="project">
+      <div class="cover metal"><div class="blueprint" aria-hidden="true"></div><img loading="lazy" src="assets/cricket-model.jpeg" width="800" height="799" alt="SolidWorks 蟋蟀装配模型"><span>02 / MECHANICAL DESIGN</span></div>
+      <div class="caption"><h3><button data-case="metal">不锈钢蟋蟀拼装模型</button></h3><p>SolidWorks · 28 个平板零件的无胶插接设计</p><svg class="icon"><use href="#plus"/></svg></div>
+    </article>
+    <article class="project">
+      <div class="cover board"><img loading="lazy" src="assets/buzzer-photo.jpg" width="900" height="735" alt="竞赛抢答器开发板实拍"><span>03 / EMBEDDED SYSTEMS</span></div>
+      <div class="caption"><h3><button data-case="board">六路竞赛抢答器</button></h3><p>STC90C51 · 电路设计、编程与上板验证</p><svg class="icon"><use href="#plus"/></svg></div>
+    </article>
+    <article class="project">
+      <div class="cover gel"><img loading="lazy" src="assets/gel.webp" alt="水凝胶概念插图" width="1200" height="640"><span>04 / BIOMATERIALS</span></div>
+      <div class="caption"><h3><button data-case="gel">ROS 响应性递药水凝胶</button></h3><p>国家级大创 · 项目成员，良好结题</p><svg class="icon"><use href="#plus"/></svg></div>
+    </article>
+  </div>
+  <a class="box-link" href="box/index.html">
+    <svg class="tin" viewBox="0 0 64 60" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="#deeaff" d="m4 26 34-9 22 9v19L26 55 4 45Z"/><path d="M4 26 26 36l34-10M26 36v19"/>
+    <path class="lid" fill="#fff" d="m3 21 34-10 24 9v7L26 37 3 27Zm0 0 23 10 35-11M26 31v6"/></g></svg>
+    <span><strong>铁皮盒</strong>课余做的小网站和工具</span>
+    <svg class="icon"><use href="#up-right"/></svg>
+  </a>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="reach">
+      <div><p class="tag">Get in touch</p><h2>联系我</h2><p>欢迎交流实习、校招机会和项目细节。</p></div>
+      <div class="email"><a href="mailto:xie5623@outlook.com">xie5623@outlook.com<svg class="icon"><use href="#up-right"/></svg></a>
+      <button id="copy"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg><span aria-live="polite">复制邮箱</span></button></div>
+    </div>
+    <div class="base"><span>© 解宇航 · 西安</span><a href="https://github.com/xie5623" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/xie5623/my-projects" target="_blank" rel="noopener">项目索引</a><a href="resume/index.html">个人简历</a><a href="#home">回到顶部 ↑</a></div>
+  </div>
+</footer>
+<dialog id="project-detail" aria-labelledby="case-title">
+  <div class="detail">
+    <button class="close" aria-label="关闭项目详情" autofocus><svg class="icon"><use href="#plus"/></svg></button>
+    <p class="tag" id="case-topic"></p><h2 id="case-title"></h2>
+    <div id="case-body"></div>
+  </div>
+</dialog>
+<template id="metal">
+  <p class="role">机宝小组 · 负责三维建模与虚拟装配验证</p>
+  <p>为了让所有零件都能从 1 毫米厚的 304 不锈钢板上切出，我们把蟋蟀拆成 13 种规格、共 28 个平板件，用三种尺寸的关节连接躯干、足肢和尾须。</p>
+  <p>我用 SolidWorks 做参数化建模和干涉检查，再用 AutoCAD 输出线切割轮廓。虚拟装配已完成，实物仍待首件试切。</p>
+  <figure><img src="assets/cricket-model.jpeg" alt="蟋蟀三维模型"><img src="assets/parts.png" alt="蟋蟀零件排版图"><figcaption>三维装配与线切割零件排版</figcaption></figure>
+  <a class="line-link" href="portfolio/projects/cricket-metal-model/index.html">完整项目与设计报告 ↗</a>
+</template>
+<template id="board">
+  <p class="role">微控制器课程结业设计 · 独立完成</p>
+  <p>六个按键共用一个 30 秒抢答窗口。用空闲、倒计时、已抢答、超时四种状态控制流程，只有倒计时期间能抢答，首次有效输入后立即锁定编号。</p>
+  <p>我设计了 STC90C51 电路，在 Keil 中编写 C 程序，用 Proteus 联合仿真，再到实物板上验证优先判定、倒计时显示与超时报警。</p>
+  <figure><img src="assets/buzzer-photo.jpg" alt="抢答器实物板与显示屏"><figcaption>上板验证 · 六路按键与八位数码管</figcaption></figure>
+  <a class="line-link" href="portfolio/projects/quiz-buzzer/index.html">完整项目与结业报告 ↗</a>
+</template>
+<template id="gel">
+  <p class="role">国家级大学生创新训练计划 · 项目成员</p>
+  <p>在这次跨专业合作中，我们研究了以壳聚糖为基材的递药水凝胶，考察材料对活性氧（ROS）的响应及其性能。</p>
+  <p>我作为团队成员参与材料制备、性能表征和实验记录。项目于 2026 年 6 月通过结题验收，成绩良好。</p>
+  <figure><img src="assets/gel.webp" alt="水凝胶球概念图"><figcaption>水凝胶概念示意图，项目编号 202410699233</figcaption></figure>
+  <a class="line-link" href="portfolio/projects/ros-hydrogel/index.html">完整项目与结题证书 ↗</a>
+</template>
+<dialog id="lab" aria-labelledby="lab-name">
+  <div class="theatre">
+    <div class="field" aria-hidden="true"></div>
+    <div id="orbit-layer" aria-hidden="true"><img id="orbit-still" alt=""></div>
+    <canvas id="diagram" aria-hidden="true"></canvas>
+    <header class="lab-bar">
+      <div><p id="series">01 / TURBOFAN</p><h2 id="lab-name">涡扇发动机</h2></div>
+      <div class="selector" role="group" aria-label="切换发动机">
+          <button data-engine="fan" aria-pressed="true">涡扇</button>
+          <button data-engine="jet" aria-pressed="false">涡喷</button>
+        </div>
+      <button id="leave" aria-label="关闭拆解演示" title="关闭（Esc）" autofocus><svg class="icon"><use href="#plus"/></svg></button>
+    </header>
+    <div id="area"></div>
+    <div id="picks" role="group" aria-label="查看部件说明"></div>
+    <div class="lab-lower">
+      <div class="lab-reading" aria-live="polite"><strong id="subject"></strong><span id="hint">点选部件查看说明</span><p id="explanation"></p></div>
+      <button id="air" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M2 8h12a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M2 16h9a3 3 0 1 1-3 3"/></svg>气流示意</button>
+      <div class="transport">
+        <button id="run" aria-label="暂停拆解"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+        <span id="phase">整机</span>
+        <input id="track" type="range" min="0" max="1000" value="0" aria-label="拆解进度">
+        <output id="percent" for="track">0%</output>
+        <button id="reverse"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 9M3 4v6h6"/></svg><span>还原整机</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

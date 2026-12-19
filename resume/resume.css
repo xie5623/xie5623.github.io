@@ -1,0 +1,77 @@
+html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
+@media screen{
+ body.subpage.cv{background:linear-gradient(130deg,#fcfdff 0%,#e6f2ff 75%,#edf6ff 100%) top/100% 480px no-repeat,#f3f7fc}
+ .resume-toolbar,.cv-actions,.cv aside,.cv article h3,.cv .sub-action,.cv section h2{display:flex;align-items:center;gap:14px}
+ .resume-toolbar{padding:40px 0 0;justify-content:space-between}
+ .cv-actions{gap:12px}
+ .cv button.quiet-action,.cv a.sub-action{font-size:14px}
+ .cv-actions svg{width:17px;height:17px}
+ .profile{position:relative;isolation:isolate;padding:20px 0 54px}
+ .profile-art{position:absolute;width:47%;height:125%;right:0;top:-12%;display:grid;place-items:center;z-index:-1;pointer-events:none}
+ .profile-art:before{content:"";position:absolute;inset:0;background:linear-gradient(#80a9d525 1px,transparent 1px),linear-gradient(90deg,#80a9d525 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse,#000 25%,transparent 70%)}
+ .profile-art img{width:94%;transform:rotate(-10deg);filter:drop-shadow(0 20px 20px #123a661c)}
+ .cv .profile h1{font-size:clamp(60px,6vw,96px);letter-spacing:-.05em;margin-bottom:10px}
+ .cv .profile h1:after{margin-left:.13em}
+ .cv .subtitle{font-size:clamp(20px,1.6vw,27px)}
+ .cv .profile p{margin-top:5px;font-size:16px;color:var(--sky-text)}
+ .cv aside{margin-top:21px;flex-wrap:wrap;gap:8px 0}
+ .cv aside a{font:500 15px/1.55 var(--sky-font);padding:0 15px;color:#194e9b;border-left:1px solid #aec6e3}
+ .cv aside a:first-child{padding-left:0;border:0}
+ .cv a.to-project:hover,.cv aside a:hover{color:var(--sky-blue)}
+ .cv-grid{display:grid;grid-template-columns:34% 1fr;gap:24px;align-items:start;margin:0 auto 68px}
+ .cv .sky-panel{padding:clamp(26px,2.5vw,42px)}
+ .cv-grid section:nth-child(2){grid-area:1/2/3/3}
+ .cv section h2{font-size:24px;margin-bottom:25px}
+ .cv section h2:before{content:"";height:22px;width:4px;border-radius:3px;background:var(--sky-blue)}
+ .cv section h3{font-size:19px;line-height:1.55}
+ .cv h3 span{display:block;color:#4b6688;font-size:14px;font-weight:500;white-space:nowrap;letter-spacing:0}
+ .cv article h3{justify-content:space-between;flex-wrap:wrap;gap:5px}
+ .cv article i{font:400 17px var(--sky-font);color:var(--sky-blue)}
+ .cv section p,.cv li,.cv dd{font-size:15px;line-height:1.86;color:var(--sky-text)}
+ .cv section p{margin-top:13px}
+ .cv ul{padding-left:1.1em;margin:11px 0 0}
+ .cv li::marker{color:#5386d6}
+ .cv li+li{margin-top:6px}
+ .cv article+article,.cv dl>div+div{border-top:1px solid var(--sky-rule);margin-top:22px;padding-top:22px}
+ .cv dt{font-weight:650;margin-bottom:4px}
+ :lang(en) .profile h1{font-size:clamp(48px,5vw,80px)}
+ @media(max-width:1000px){
+  .cv-grid{grid-template-columns:38% 1fr;gap:16px}
+  .cv aside a{font-size:13px;padding:0 9px}
+  .profile-art{right:-3%;width:43%}
+  .cv .profile p{max-width:56%}
+ }
+ @media(max-width:760px){
+  .cv-grid{display:flex;flex-direction:column;gap:16px;margin-bottom:42px}
+  .cv-grid section{width:100%}
+  .cv .sky-panel{padding:24px}
+  .cv .profile h1{font-size:49px}
+  .cv .subtitle{font-size:18px}
+  .cv .profile p{max-width:100%;font-size:14px}
+  .cv .profile{padding:22px 0 32px}
+  .cv aside{margin-top:17px;gap:5px 0}
+  .cv aside a{padding:0 9px}
+  .cv aside a:last-child{display:none}
+  .profile-art{top:-5%;width:43%;right:-3%;height:auto}
+  .profile-art img{width:100%}
+  :lang(en) .profile-art{display:none}
+  .resume-toolbar{padding-top:23px}
+  .resume-toolbar .eyebrow{font-size:0;letter-spacing:0;gap:0}
+  .resume-toolbar .eyebrow:after{font-size:13px;content:"CV";margin-left:8px;letter-spacing:.09em}
+  .resume-toolbar .eyebrow:before{width:16px}
+  .cv-actions{gap:6px}
+  .cv-actions .quiet-action,.cv a.sub-action{font-size:13px;min-height:42px;padding:0 14px;gap:6px}
+  .cv article h3{display:block}
+  .cv h3 span{white-space:normal;margin-top:4px}
+  .cv section h2{font-size:21px;margin-bottom:17px}
+  .cv section h3{font-size:18px}
+  .cv section p,.cv li,.cv dd{font-size:14px}
+ }
+ @media(max-width:380px){
+  .profile-art{width:37%;top:2%}
+  .resume-toolbar .eyebrow:before{display:none}
+  .cv-actions .quiet-action,.cv a.sub-action{padding:0 10px}
+  .cv aside a{font-size:12px;padding:0 5px}
+  .cv .profile h1{font-size:43px}
+ }
+}
