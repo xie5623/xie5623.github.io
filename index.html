@@ -38,15 +38,12 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
   #preflight b{font-size:clamp(21px,2vw,26px);letter-spacing:-.055em}
   #preflight b span{font-weight:400;color:#125bfa}
   #preflight small{display:block;margin-top:9px;letter-spacing:.18em;color:#456488;font-size:13px}
-  #preflight.leaving{opacity:0;pointer-events:none;transition:opacity .42s ease-out}
-  #preflight.leaving .start-mark{animation-play-state:paused;scale:1.065;transition:scale .4s ease-in}
+  #preflight.leaving{pointer-events:none}
+  .arriving .airframe,.arriving .intro>*,.arriving h1 span,.arriving .figure-note,.arriving .model-tools{animation:none!important}
   @keyframes start-turn{to{transform:rotate(1turn)}}
   @keyframes start-in{from{opacity:0;transform:scale(.94)}}
   @media(max-height:460px){#preflight svg{width:42svh;margin-bottom:6px}}
-  @media(prefers-reduced-motion:reduce){
-    #preflight .start-mark{animation:none}
-    #preflight.leaving{transition:none}
-  }
+  @media(prefers-reduced-motion:reduce){#preflight .start-mark{animation:none}}
 </style>
 <link rel="canonical" href="https://xyhnwpu.space/">
 <link rel="icon" href="assets/wing.svg">
@@ -114,13 +111,13 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
   const splash=document.getElementById('preflight')
   if(location.hash && location.hash!=='#home')return splash.remove()
   const root=document.documentElement
-  const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches
   root.classList.add('starting')
   splash.classList.add('active')
   const minimumDisplay=new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,1500)))
   function reveal(){
     if(!root.classList.contains('starting'))return
     clearTimeout(limit)
+    root.classList.add('arriving')
     root.classList.remove('starting')
     strip.remove()
     const image=document.querySelector('#fan img')
@@ -131,10 +128,31 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
       image.addEventListener('load',()=>fallback.remove(),{once:true})
       return splash.remove()
     }
-    if(reduceMotion)return splash.remove()
+    const fan=document.querySelector('#fan canvas')
+    if(!fan?.offsetWidth || scrollY>10 || !splash.animate)return splash.remove()
     splash.setAttribute('aria-hidden','true')
     splash.classList.add('leaving')
-    setTimeout(()=>splash.remove(),450)
+    const wheel=splash.querySelector('svg')
+    const start=wheel.getBoundingClientRect(),end=fan.getBoundingClientRect()
+    const dx=end.x+end.width/2-start.x-start.width/2
+    const dy=end.y+end.height/2-start.y-start.height/2
+    // The drawn fan occupies 152 of the SVG's 240 units.
+    const diameter=start.width*152/240
+    const target='translate('+dx+'px,'+dy+'px) rotate(-16deg) scale('+fan.offsetWidth/diameter+','+fan.offsetHeight/diameter+')'
+    const move=(el,frames,duration,delay=0)=>el.animate(frames,{
+      duration,delay,fill:'both',easing:'cubic-bezier(.35,0,.17,1)'
+    })
+    for(const label of splash.querySelectorAll('b,small'))
+      move(label,[{opacity:1},{opacity:0,transform:'translateY(8px)'}],260)
+    for(const detail of wheel.querySelectorAll(':scope > g:not(.blades)'))move(detail,[{opacity:1},{opacity:0}],420,230)
+    move(wheel,[{transform:'none'},{transform:target}],940)
+    move(splash,[{opacity:1},{opacity:0}],470,830)
+    const body=document.querySelector('.airframe')
+    const unfold=move(body,[{clipPath:'ellipse(20% 40% at 23.7% 50%)'},{clipPath:'ellipse(85% 112% at 23.7% 50%)'}],1250,920)
+    unfold.onfinish=()=>unfold.cancel()
+    const items=document.querySelectorAll('.intro>*,.figure-note,.model-tools,.scroll')
+    items.forEach((el,i)=>move(el,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],720,940+i*105))
+    setTimeout(()=>splash.remove(),1310)
   }
   const limit=setTimeout(reveal,8000)
   addEventListener('pageshow',e=>{if(e.persisted)reveal()})
