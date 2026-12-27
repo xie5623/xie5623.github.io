@@ -35,7 +35,7 @@ const buttons = all('[data-engine]')
 
 function play() {
   cancelAnimationFrame(heroTimer)
-  const idle = stopped || !visible || document.hidden || dialog.open || lab.open
+  const idle = stopped || !visible || document.hidden || lab.open
   one('.sky').classList.toggle('still',idle)
   motion.title = stopped ? '播放动画' : '暂停动画'
   motion.setAttribute('aria-label',motion.title)

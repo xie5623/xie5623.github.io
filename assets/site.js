@@ -5,9 +5,9 @@
   const home = current === 'home' ? '#home' : root+'index.html'
   const links = [
     ['home', '首页', 'Home', home],
-    ['portfolio', '作品集', 'Projects', root+'portfolio/index.html'],
+    ['portfolio', '项目作品集', 'Projects', root+'portfolio/index.html'],
     ['resume', '个人简历', 'Résumé', root+'resume/index.html'],
-    ['box', '铁皮盒', 'Tin box', root+'box/index.html']
+    ['box', '其他作品', 'Other work', root+'box/index.html']
   ]
   const bar = document.createElement('header')
   bar.id = 'sitebar'
@@ -42,9 +42,6 @@
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && bar.classList.contains('is-open')) {toggle(false);menu.focus()}
   })
-  const scroll=()=>bar.classList.toggle('fixed-color',scrollY>12)
-  scroll()
-  addEventListener('scroll',scroll,{passive:true})
   const foot=document.querySelector('#sitefoot')
   if (foot) foot.innerHTML=`<div class="rail"><span>© 解宇航 · xyhnwpu.space</span><a href="${home}"><span lang="zh-CN">返回主页</span><span lang="en">Home</span> ↗</a></div>`
 })()

@@ -12,19 +12,19 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
   document.head.append(transition)
 }
 </script>
-<title>解宇航 · 飞行器动力 | 西北工业大学 2028 届</title>
+<title>解宇航 · 飞行器动力专业 · 西北工业大学</title>
 <meta name="description" content="解宇航，西北工业大学飞行器动力专业 2028 届本科生。查看天山风场阵列比选、联合循环电站出力估计、气体动力学计算系统等项目，下载中英文简历。">
-<meta name="theme-color" content="#f6faff">
+<meta name="theme-color" content="#0a213b">
 <link rel="preload" as="image" href="assets/fan/main.webp" media="(min-width:801px) and (pointer:fine)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/wing.svg">
 <style>
-  html.starting{overflow:hidden;background:#f5f9ff}
+  html.starting{overflow:hidden;background:#0a213b}
   .starting body>:not(#preflight){visibility:hidden}
   .starting .sky *{animation-play-state:paused!important}
   #preflight{
     display:none;position:fixed;inset:0;z-index:1000;place-items:center;isolation:isolate;
-    font:14px/1.4 Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#0a1d3a;
-    background:radial-gradient(ellipse at 50% 44%,#dcecff,#f6faff 62%,#fbfdff);
+    font:14px/1.4 Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#f3f8ff;
+    background:radial-gradient(ellipse at 50% 44%,#224769,#0a213b 62%);
   }
   #preflight.active{display:grid}
   #preflight:before{
@@ -38,8 +38,8 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
   #preflight .blades,#preflight .rim{transform-origin:120px 120px;animation:start-turn 5.6s linear infinite}
   #preflight .rim{animation-duration:2.8s;animation-direction:reverse}
   #preflight b{font-size:clamp(21px,2vw,26px);letter-spacing:-.055em}
-  #preflight b span{font-weight:400;color:#125bfa}
-  #preflight small{display:block;margin-top:9px;letter-spacing:.18em;color:#456488;font-size:13px}
+  #preflight b span{font-weight:400;color:#8ec6ff}
+  #preflight small{display:block;margin-top:9px;letter-spacing:.18em;color:#acc7dc;font-size:13px}
   #preflight.leaving{pointer-events:none}
   .arriving .airframe,.arriving .intro>*,.arriving h1 span,.arriving .figure-note,.arriving .model-tools{animation:none!important}
   @keyframes start-turn{to{transform:rotate(1turn)}}
@@ -55,13 +55,13 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
 <meta property="og:url" content="https://xyhnwpu.space/">
 <meta property="og:image" content="https://xyhnwpu.space/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="assets/home.css?v=a8060b8">
-<link rel="preload" as="style" href="assets/engine.css?v=start1">
-<script src="assets/home.js?v=a8060b8" defer></script>
-<script src="assets/gas.js?v=a8060b8" defer></script>
-<script src="assets/engine.js?v=m1227b" defer></script>
-<link rel="preload" as="style" href="assets/site.css?v=desktop-note1">
-<script defer src="assets/site.js?v=a8060b8" data-page="home" data-root=""></script>
+<link rel="preload" as="style" href="assets/home.css?v=folio2">
+<link rel="preload" as="style" href="assets/engine.css?v=folio2">
+<script src="assets/home.js?v=folio2" defer></script>
+<script src="assets/gas.js?v=folio2" defer></script>
+<script src="assets/engine.js?v=folio2" defer></script>
+<link rel="preload" as="style" href="assets/site.css?v=folio2">
+<script defer src="assets/site.js?v=folio2" data-page="home" data-root=""></script>
 </head>
 <body id="home">
 <div id="preflight" role="status" aria-label="正在加载首页">
@@ -105,7 +105,7 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
       </g>
     </svg>
     <b aria-hidden="true">xyhnwpu<span>.space</span></b>
-    <small>正在加载首页</small>
+    <small>解宇航 · 西北工业大学</small>
   </div>
 </div>
 <script>
@@ -115,7 +115,7 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
   const root=document.documentElement
   root.classList.add('starting')
   splash.classList.add('active')
-  const minimumDisplay=new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,1500)))
+  const minimumDisplay=new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,440)))
   function reveal(){
     if(!root.classList.contains('starting'))return
     clearTimeout(limit)
@@ -152,11 +152,11 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
     const body=document.querySelector('.airframe')
     const unfold=move(body,[{clipPath:'ellipse(20% 40% at 23.7% 50%)'},{clipPath:'ellipse(85% 112% at 23.7% 50%)'}],1250,920)
     unfold.onfinish=()=>unfold.cancel()
-    const items=document.querySelectorAll('.intro>*,.figure-note,.model-tools,.scroll')
-    items.forEach((el,i)=>move(el,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],720,940+i*105))
+    const items=document.querySelectorAll('.intro>*,.figure-note,.model-tools')
+    items.forEach((el,i)=>move(el,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],490,490+i*60))
     setTimeout(()=>splash.remove(),1310)
   }
-  const limit=setTimeout(reveal,8000)
+  const limit=setTimeout(reveal,3200)
   addEventListener('pageshow',e=>{if(e.persisted)reveal()})
   const strip=new Image()
   strip.id='intro-rotor'
@@ -173,13 +173,12 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
   })
 })()
 </script>
-<link rel="stylesheet" href="assets/home.css?v=a8060b8">
-<link rel="stylesheet" href="assets/engine.css?v=start1">
-<link rel="stylesheet" href="assets/site.css?v=desktop-note1">
+<link rel="stylesheet" href="assets/home.css?v=folio2">
+<link rel="stylesheet" href="assets/engine.css?v=folio2">
+<link rel="stylesheet" href="assets/site.css?v=folio2">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
   <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
-  <symbol id="pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
   <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 </svg>
@@ -187,17 +186,17 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
 <main>
 <section class="sky" aria-labelledby="name">
   <div class="mesh"></div>
-  <div class="wrap stage">
+  <div class="rail stage">
     <div class="intro">
-      <div class="status"><i></i>2028 届本科生<span></span>寻找实习与校招机会</div>
-      <h1 id="name">解宇航<span>.</span></h1>
-      <p class="major">西北工业大学<b>/</b>飞行器动力专业</p>
-      <p class="summary">我来自新疆，在西安学习飞行器动力。<br class="wide">我用气动和热力学知识研究风机布置与电站出力。</p>
+      <p class="school">西北工业大学<span></span>航空发动机学院</p>
+      <h1 id="name">解宇航<span lang="en">Yuhang Xie</span></h1>
+      <p class="major">飞行器动力专业<span>2028 届本科生</span></p>
+      <p class="summary">我来自新疆，现居西安。本科项目包括风电场布置方案比选、机组出力分析与气动计算软件开发。</p>
       <div class="actions">
         <a class="btn primary" href="#projects">查看项目<svg class="icon"><use href="#arrow"/></svg></a>
-        <a class="btn" href="resume/index.html"><svg class="icon"><use href="#pdf"/></svg>个人简历</a>
+        <a class="btn" href="resume/index.html">个人简历<svg class="icon"><use href="#up-right"/></svg></a>
       </div>
-      <p class="desktop-note">如需查看完整项目效果，请使用电脑端打开。</p>
+      <p class="desktop-note">请在电脑上查看风场与电站的完整三维仿真。</p>
     </div>
     <div class="display" role="group" aria-label="涡扇发动机交互示意图">
       <svg class="draft" viewBox="0 0 800 580" fill="none" aria-hidden="true">
@@ -220,91 +219,69 @@ if(!compactHome && location.protocol!=='file:' && matchMedia('(prefers-reduced-m
           <button data-engine="fan" aria-pressed="true">涡扇</button>
           <button data-engine="jet" aria-pressed="false">涡喷</button>
         </div>
-        <button id="split" aria-haspopup="dialog" aria-controls="lab"><svg class="icon"><use href="#layers"/></svg><span>拆解演示</span></button>
+        <button id="split" aria-haspopup="dialog" aria-controls="lab"><svg class="icon"><use href="#layers"/></svg><span>部件拆解</span></button>
         <button id="motion" aria-label="暂停动画" title="暂停动画"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
       </div>
     </div>
-    <a href="#projects" class="scroll"><span></span>向下探索</a>
   </div>
 </section>
-<section class="wrap portfolio" id="projects" aria-labelledby="work-title">
+<section class="rail portfolio" id="projects" aria-labelledby="work-title">
   <div class="heading">
-    <div><p class="tag">Selected projects</p><h2 id="work-title">精选项目</h2></div>
-    <a href="portfolio/index.html" class="line-link">完整作品集<svg class="icon"><use href="#up-right"/></svg></a>
+    <h2 id="work-title">代表项目</h2>
+    <a href="portfolio/index.html" class="line-link">全部项目<svg class="icon"><use href="#up-right"/></svg></a>
   </div>
   <div class="grid">
     <article class="project">
-      <div class="cover energy-cover"><picture><source media="(max-width:800px), (pointer:coarse)" srcset="portfolio/projects/tianshan-wind/view-small.webp"><img loading="lazy" decoding="async" src="portfolio/projects/tianshan-wind/view.webp" width="1440" height="810" alt="木垒山梁上沿检修道路布置的风机模型"></picture><span>01 / WIND ENERGY</span></div>
-      <div class="caption"><h3><a href="portfolio/projects/tianshan-wind/index.html">天山风场阵列比选</a></h3><p>尾流仿真 · 36 种风机阵列朝向的发电量比较</p><svg class="icon"><use href="#up-right"/></svg></div>
+      <a href="portfolio/projects/tianshan-wind/index.html">
+        <div class="cover wind"><picture><source media="(max-width:800px), (pointer:coarse)" srcset="portfolio/projects/tianshan-wind/view-small.webp"><img loading="lazy" decoding="async" src="portfolio/projects/tianshan-wind/view.webp" width="1440" height="810" alt="木垒山梁上的风机阵列模型"></picture></div>
+        <div class="caption">
+          <div class="category"><span>01</span>风能工程</div>
+          <h3>天山风场阵列比选<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+          <p>以达坂城风况为例，模拟 12 台风机的发电量。阵列逆时针旋转 10° 后，18 组模拟的年发电量较原方案至少提高 5.22%。</p>
+        </div>
+      </a>
     </article>
     <article class="project">
-      <div class="cover energy-cover"><picture><source media="(max-width:800px), (pointer:coarse)" srcset="portfolio/projects/combined-cycle/view-small.webp"><img loading="lazy" decoding="async" src="portfolio/projects/combined-cycle/view.webp" width="1440" height="810" alt="包含燃气轮机、汽轮机和余热锅炉的联合循环机组模型"></picture><span>02 / COMBINED CYCLE</span></div>
-      <div class="caption"><h3><a href="portfolio/projects/combined-cycle/index.html">联合循环电站出力估计</a></h3><p>运行数据 · 9,527 条记录的建模与误差分析</p><svg class="icon"><use href="#up-right"/></svg></div>
+      <a href="portfolio/projects/combined-cycle/index.html">
+        <div class="cover cycle"><picture><source media="(max-width:800px), (pointer:coarse)" srcset="portfolio/projects/combined-cycle/view-small.webp"><img loading="lazy" decoding="async" src="portfolio/projects/combined-cycle/view.webp" width="1440" height="810" alt="联合循环发电机组整体模型"></picture></div>
+        <div class="caption">
+          <div class="category"><span>02</span>热力系统</div>
+          <h3>联合循环电站出力估计<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+          <p>用 9,527 条运行记录估算机组满负荷出力。梯度提升树在测试集上的平均绝对误差为 2.66 MW，比线性回归低 25.7%。</p>
+        </div>
+      </a>
     </article>
     <article class="project">
-      <div class="cover gas"><svg viewBox="0 0 600 320" id="flow" aria-hidden="true"></svg><span>03 / GAS DYNAMICS</span></div>
-      <div class="caption"><h3><a href="portfolio/projects/gas-dynamics/index.html">气体动力学计算系统</a></h3><p>v2.1 · 在线计算与 Windows 桌面版</p><svg class="icon"><use href="#up-right"/></svg></div>
-    </article>
-    <article class="project">
-      <div class="cover metal"><div class="blueprint" aria-hidden="true"></div><img loading="lazy" src="assets/cricket-model.jpeg" width="800" height="799" alt="SolidWorks 蟋蟀装配模型"><span>04 / MECHANICAL DESIGN</span></div>
-      <div class="caption"><h3><button data-case="metal">不锈钢蟋蟀拼装模型</button></h3><p>SolidWorks · 28 个平板零件的无胶插接设计</p><svg class="icon"><use href="#plus"/></svg></div>
-    </article>
-    <article class="project">
-      <div class="cover board"><picture><source media="(max-width:800px), (pointer:coarse)" srcset="assets/buzzer-small.webp"><img loading="lazy" decoding="async" src="assets/buzzer-photo.jpg" width="900" height="735" alt="竞赛抢答器开发板实拍"></picture><span>05 / EMBEDDED SYSTEMS</span></div>
-      <div class="caption"><h3><button data-case="board">六路竞赛抢答器</button></h3><p>STC90C51 · 电路设计、编程与上板验证</p><svg class="icon"><use href="#plus"/></svg></div>
-    </article>
-    <article class="project">
-      <div class="cover gel"><img loading="lazy" src="assets/gel.webp" alt="水凝胶概念插图" width="1200" height="640"><span>06 / BIOMATERIALS</span></div>
-      <div class="caption"><h3><button data-case="gel">ROS 响应性递药水凝胶</button></h3><p>国家级大创 · 项目成员，良好结题</p><svg class="icon"><use href="#plus"/></svg></div>
+      <a href="portfolio/projects/gas-dynamics/index.html">
+        <div class="cover gas"><svg id="flow" viewBox="0 0 600 320" aria-hidden="true"></svg></div>
+        <div class="caption">
+          <div class="category"><span>03</span>工程计算</div>
+          <h3>气体动力学计算系统<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+          <p>系统包含气动参数反查、斜激波和锥形流场等七个模块。网页版与 Windows 版共用 Python 求解程序，已通过 1,216 项网格校验。</p>
+        </div>
+      </a>
     </article>
   </div>
-  <a class="box-link" href="box/index.html">
-    <svg class="tin" viewBox="0 0 64 60" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
-    <path fill="#deeaff" d="m4 26 34-9 22 9v19L26 55 4 45Z"/><path d="M4 26 26 36l34-10M26 36v19"/>
-    <path class="lid" fill="#fff" d="m3 21 34-10 24 9v7L26 37 3 27Zm0 0 23 10 35-11M26 31v6"/></g></svg>
-    <span><strong>铁皮盒</strong>课余做的小网站和工具</span>
-    <svg class="icon"><use href="#up-right"/></svg>
-  </a>
+  <div class="more-work">
+    <h2>设计与科研</h2>
+    <div>
+      <a href="portfolio/projects/cricket-metal-model/index.html"><span>机械设计</span><strong>不锈钢蟋蟀拼装模型</strong><small>建模与装配验证</small><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+      <a href="portfolio/projects/quiz-buzzer/index.html"><span>嵌入式系统</span><strong>六路竞赛抢答器</strong><small>电路设计与板级调试</small><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+      <a href="portfolio/projects/ros-hydrogel/index.html"><span>材料研究</span><strong>ROS 响应性递药水凝胶</strong><small>材料制备与性能表征</small><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+    </div>
+  </div>
 </section>
 </main>
 <footer id="contact">
-  <div class="wrap">
+  <div class="rail">
     <div class="reach">
-      <div><p class="tag">Get in touch</p><h2>联系我</h2><p>欢迎交流实习、校招机会和项目细节。</p></div>
+      <div><h2>联系方式</h2><p>求职意向　能源与动力方向实习及校招岗位</p></div>
       <div class="email"><a href="mailto:xie5623@outlook.com">xie5623@outlook.com<svg class="icon"><use href="#up-right"/></svg></a>
       <button id="copy"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg><span aria-live="polite">复制邮箱</span></button></div>
     </div>
-    <div class="base"><span>© 解宇航 · 西安</span><a href="https://github.com/xie5623" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/xie5623/my-projects" target="_blank" rel="noopener">项目索引</a><a href="resume/index.html">个人简历</a><a href="#home">回到顶部 ↑</a></div>
+    <div class="base"><span>© 解宇航 · 西安</span><a href="https://github.com/xie5623" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/xie5623/my-projects" target="_blank" rel="noopener">项目索引</a><a href="box/index.html">其他作品</a><a href="#home">返回顶部 ↑</a></div>
   </div>
 </footer>
-<dialog id="project-detail" aria-labelledby="case-title">
-  <div class="detail">
-    <button class="close" aria-label="关闭项目详情" autofocus><svg class="icon"><use href="#plus"/></svg></button>
-    <p class="tag" id="case-topic"></p><h2 id="case-title"></h2>
-    <div id="case-body"></div>
-  </div>
-</dialog>
-<template id="metal">
-  <p class="role">机宝小组 · 负责三维建模与虚拟装配验证</p>
-  <p>为了让所有零件都能从 1 毫米厚的 304 不锈钢板上切出，我们把蟋蟀拆成 13 种规格、共 28 个平板件，用三种尺寸的关节连接躯干、足肢和尾须。</p>
-  <p>我用 SolidWorks 做参数化建模和干涉检查，再用 AutoCAD 输出线切割轮廓。虚拟装配已完成，实物仍待首件试切。</p>
-  <figure><img src="assets/cricket-model.jpeg" alt="蟋蟀三维模型"><img src="assets/parts.png" alt="蟋蟀零件排版图"><figcaption>三维装配与线切割零件排版</figcaption></figure>
-  <a class="line-link" href="portfolio/projects/cricket-metal-model/index.html">完整项目与设计报告 ↗</a>
-</template>
-<template id="board">
-  <p class="role">微控制器课程结业设计 · 独立完成</p>
-  <p>六个按键共用一个 30 秒抢答窗口。用空闲、倒计时、已抢答、超时四种状态控制流程，只有倒计时期间能抢答，首次有效输入后立即锁定编号。</p>
-  <p>我设计了 STC90C51 电路，在 Keil 中编写 C 程序，用 Proteus 联合仿真，再到实物板上验证优先判定、倒计时显示与超时报警。</p>
-  <figure><img src="assets/buzzer-photo.jpg" alt="抢答器实物板与显示屏"><figcaption>上板验证 · 六路按键与八位数码管</figcaption></figure>
-  <a class="line-link" href="portfolio/projects/quiz-buzzer/index.html">完整项目与结业报告 ↗</a>
-</template>
-<template id="gel">
-  <p class="role">国家级大学生创新训练计划 · 项目成员</p>
-  <p>在这次跨专业合作中，我们研究了以壳聚糖为基材的递药水凝胶，考察材料对活性氧（ROS）的响应及其性能。</p>
-  <p>我作为团队成员参与材料制备、性能表征和实验记录。项目于 2026 年 6 月通过结题验收，成绩良好。</p>
-  <figure><img src="assets/gel.webp" alt="水凝胶球概念图"><figcaption>水凝胶概念示意图，项目编号 202410699233</figcaption></figure>
-  <a class="line-link" href="portfolio/projects/ros-hydrogel/index.html">完整项目与结题证书 ↗</a>
-</template>
 <dialog id="lab" aria-labelledby="lab-name">
   <div class="theatre">
     <div class="field" aria-hidden="true"></div>
