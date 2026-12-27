@@ -87,6 +87,18 @@ body.subpage{margin:0;min-height:100svh;background:linear-gradient(116deg,#fbfdf
  #sitebar .logotype img{width:27px}
  #sitebar .contact-link{padding:0 11px}
 }
+.desktop-note{display:none}
+@media screen and (max-width:800px), screen and (pointer:coarse){
+ .intro .desktop-note,.subpage .desktop-note{
+  display:flex;align-items:center;gap:6px;padding:10px clamp(8px,2.5vw,14px);margin:0 0 18px;
+  border-radius:10px;background:#e5f0ff;color:#194c90;font:500 clamp(12px,3.5vw,14px)/1.55 var(--sky-font);text-wrap:balance
+ }
+ .desktop-note:before{
+  content:"";flex:none;width:18px;height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23125bfa' stroke-width='1.8' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Crect x='2' y='3' width='20' height='14' rx='2'/%3E%3Cpath d='M12 17v4m-5 0h10'/%3E%3C/svg%3E") center/contain no-repeat
+ }
+ .intro .desktop-note{margin:12px 0 0;width:fit-content}
+}
 @media print{#sitebar,#sitefoot{display:none!important}}
 @media screen and (max-width:980px){
  #sitebar.fixed-color,#sitebar.is-open{background:#f6faff;backdrop-filter:none}
