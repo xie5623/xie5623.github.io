@@ -5,10 +5,10 @@
   const home = current === 'home' ? '#home' : root+'index.html'
   const links = [
     ['home', '首页', 'Home', home],
-    ['portfolio', '项目作品集', 'Projects', root+'portfolio/index.html'],
+    ['portfolio', '项目经历', 'Projects', root+'portfolio/index.html'],
     ['resume', '个人简历', 'Résumé', root+'resume/index.html'],
     ['box', '其他作品', 'Other work', root+'box/index.html']
-  ]
+  ].filter(([id])=>id!=='box' || current==='box')
   const bar = document.createElement('header')
   bar.id = 'sitebar'
   bar.innerHTML = `<div class="rail">
@@ -28,6 +28,7 @@
     menu.setAttribute('aria-expanded',open)
     menu.setAttribute('aria-label',document.documentElement.lang==='en'?(open?'Close navigation':'Open navigation'):(open?'关闭导航':'打开导航'))
   }
+  if(document.documentElement.lang==='en')bar.querySelector('nav').setAttribute('aria-label','Main navigation')
   toggle(false)
   matchMedia('(max-width:800px)').addEventListener('change',()=>toggle(false))
   menu.onclick=()=>{
