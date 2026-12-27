@@ -69,10 +69,13 @@ h1 span{color:#c3daee;font:400 clamp(21px,1.95vw,30px)/1.2 Georgia,serif;letter-
 .heading,.reach,.caption h3{justify-content:space-between}
 .heading{margin-bottom:26px}
 .line-link{gap:10px;color:var(--blue);font-weight:600;min-height:44px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.2vw,34px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px clamp(22px,2.4vw,38px)}
 .project a{display:block;height:100%}
 .cover{aspect-ratio:1.875;overflow:hidden;border-radius:6px;background:#dde8f0}
 .cover picture,.cover img,#flow{display:block;width:100%;height:100%;object-fit:cover}
+.cover.compressor{background:linear-gradient(175deg,#0c141b 20%,#1b2531 54%,#283541 72%,#121a20)}
+.cover.compressor picture{display:block;margin:auto;width:auto;max-width:100%;height:100%;aspect-ratio:40/29;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+.cover.compressor img{object-fit:contain}
 .gas{background:radial-gradient(ellipse at 74% 78%,#196bba,#103e78 57%,#082446)}
 .caption{padding-top:21px}
 .category{gap:12px;color:var(--blue);font-size:14px;font-weight:600}

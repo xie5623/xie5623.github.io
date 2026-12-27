@@ -20,6 +20,9 @@ body.directory{background:#fff}
 .case-link:before{content:counter(entry,decimal-leading-zero);font:500 18px var(--sky-mono);color:#526a80;align-self:start;padding-top:3px}
 .study{position:relative;overflow:hidden;aspect-ratio:1.9;background:#eaf1f7;border-radius:5px}
 .study img,.study svg{display:block;width:100%;height:100%;object-fit:cover}
+.study.compressor{background:linear-gradient(175deg,#0c141b 20%,#1b2531 54%,#283541 72%,#121a20)}
+.study.compressor picture{display:block;margin:auto;width:auto;max-width:100%;height:100%;aspect-ratio:40/29;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+.study.compressor img{object-fit:contain}
 .study.gas{background:linear-gradient(137deg,#082442,#15599d)}
 .study.metal img{object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.35) brightness(1.07);padding:4px}
 .study.board img{object-position:50% 45%}

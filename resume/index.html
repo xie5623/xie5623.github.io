@@ -11,14 +11,14 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
 }
 </script>
 <title>解宇航 · 个人简历</title>
-<meta name="description" content="西北工业大学飞行器动力工程专业 2028 届本科生解宇航的中英双语简历，含风场尾流分析、联合循环电站出力估计、气体动力学计算、校园经历及专业技能。">
+<meta name="description" content="西北工业大学飞行器动力工程专业 2028 届本科生解宇航的中英双语简历，含风场尾流分析、联合循环电站出力估计、CFM56-7B 高压压气机建模、气体动力学计算、校园经历及专业技能。">
 <meta property="og:title" content="解宇航 Xie Yuhang · 个人简历">
 <meta property="og:description" content="西北工业大学 · 飞行器动力工程 · 2028 届本科生">
 <meta property="og:image" content="https://xyhnwpu.space/assets/engineering.jpg">
 <link rel="canonical" href="https://xyhnwpu.space/resume/">
 <link rel="icon" href="../assets/wing.svg">
 <link rel="stylesheet" href="../assets/site.css?v=folio2">
-<link rel="stylesheet" href="resume.css?v=campus4">
+<link rel="stylesheet" href="resume.css?v=hpc6">
 <script defer src="../assets/site.js?v=energy3" data-page="resume" data-root="../"></script>
 </head>
 <body class="subpage cv">
@@ -27,7 +27,7 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
     <p class="eyebrow"><span lang="zh-CN">个人简历</span><span lang="en">Résumé</span></p>
     <div class="cv-actions">
       <button id="lang" class="quiet-action"><span lang="zh-CN">English</span><span lang="en">中文</span></button>
-      <a id="download" class="sub-action" download href="解宇航-个人简历.pdf?v=energycv5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span lang="zh-CN">下载 PDF</span><span lang="en">Download PDF</span></a>
+      <a id="download" class="sub-action" download href="解宇航-个人简历.pdf?v=hpc6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span lang="zh-CN">下载 PDF</span><span lang="en">Download PDF</span></a>
     </div>
   </div>
   <header class="profile">
@@ -55,6 +55,13 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
         <ul>
           <li>将 9,527 条运行记录按气温分组，用线性回归和梯度提升树分别估算机组满负荷净功率。</li>
           <li>在 1,948 条测试记录上，梯度提升树将平均绝对误差从 3.58 MW 降至 2.66 MW，降幅 25.7%。</li>
+        </ul>
+      </article>
+      <article>
+        <h3><a class="to-project" href="../portfolio/projects/cfm56-7b-hpc/index.html">CFM56-7B 九级高压压气机三维建模 <i aria-hidden="true">↗</i></a><span>个人项目 · AI 辅助开发 · 2026.12</span></h3>
+        <ul>
+          <li>依据课程纵剖图和叶排数据，用 FreeCAD 和 Python 建立参数化装配模型，含 1,414 片动静叶。</li>
+          <li>将装配体导出为 STEP 并回读，得到 3,382 个有效实体，转换前后实体总体积相对差约 0.00012%。</li>
         </ul>
       </article>
       <article>
@@ -88,13 +95,13 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
     <section><h2>专业技能</h2>
       <dl>
         <div><dt>工程计算</dt><dd>用 Python、NumPy 求解气动参数，用 scikit-learn 建模、Matplotlib 绘制性能曲线。</dd></div>
-        <div><dt>设计与调试</dt><dd>SolidWorks 建模与装配、AutoCAD 制图、Keil 单片机编程及 Proteus 电路仿真。</dd></div>
+        <div><dt>设计与调试</dt><dd>FreeCAD 参数化建模、SolidWorks 装配、AutoCAD 制图、Keil 编程及 Proteus 仿真。</dd></div>
         <div><dt>网页与办公</dt><dd>独立搭建个人网站，开发交互式图表和在线计算工具。熟练使用 WPS Office。</dd></div>
       </dl>
     </section>
     <section class="campus"><h2>校园经历</h2>
       <dl>
-        <div><dt>校级社团负责人</dt><dd>策划并组织十余次校级活动，社团获评校级四星社团。</dd><dd>2024 — 2026</dd></div>
+        <div><dt>部门负责人</dt><dd>在绿色行环保志愿者服务队组织十余次校级活动，社团获评校级四星社团。</dd><dd>2025 — 2026 学年</dd></div>
         <div><dt>班级组织委员</dt><dd>多次策划并协调班级集体活动。</dd><dd>2024 — 2026</dd></div>
         <div><dt>学生大使</dt><dd>代表西北工业大学回母校宣讲，宣讲项目获二等奖。</dd><dd>2024.12</dd></div>
       </dl>
@@ -119,6 +126,13 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
         <ul>
           <li>Grouped 9,527 records by temperature to estimate net power at full load.</li>
           <li>On 1,948 test records, gradient boosting reduced mean absolute error by 25.7%, from 3.58 MW with linear regression to 2.66 MW.</li>
+        </ul>
+      </article>
+      <article>
+        <h3><a class="to-project" href="../portfolio/projects/cfm56-7b-hpc/index.html">CFM56-7B High-Pressure Compressor <i aria-hidden="true">↗</i></a><span>Individual project · AI-assisted · Dec 2026</span></h3>
+        <ul>
+          <li>Modeled nine stages and 1,414 blades and vanes in FreeCAD with Python, using a course drawing and blade counts.</li>
+          <li>Reimported the STEP file and verified 3,382 valid solids. Total volume changed by about 0.00012%.</li>
         </ul>
       </article>
       <article>
@@ -152,13 +166,13 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
     <section><h2>Technical skills</h2>
       <dl>
         <div><dt>Analysis</dt><dd>Numerical methods and regression with Python, NumPy, scikit-learn and Matplotlib.</dd></div>
-        <div><dt>Engineering</dt><dd>SolidWorks, AutoCAD, embedded C, Keil and Proteus circuit simulation.</dd></div>
+        <div><dt>Engineering</dt><dd>FreeCAD, SolidWorks, AutoCAD, embedded C, Keil and Proteus circuit simulation.</dd></div>
         <div><dt>Web & office</dt><dd>Built a portfolio site with interactive charts and calculators. Proficient in WPS Office.</dd></div>
       </dl>
     </section>
     <section class="campus"><h2>Campus leadership</h2>
       <dl>
-        <div><dt>Club leader</dt><dd>Organized over 10 events. The club earned a four-star university rating.</dd><dd>2024–2026</dd></div>
+        <div><dt>Department lead</dt><dd>Organized over 10 events for the Green Action Environmental Volunteer Team. The team earned a four-star university rating.</dd><dd>2025–2026</dd></div>
         <div><dt>Class representative</dt><dd>Planned and coordinated class activities.</dd><dd>2024–2026</dd></div>
         <div><dt>Student Ambassador</dt><dd>Presented NPU at my former school. Our project won second prize.</dd><dd>Dec 2024</dd></div>
       </dl>
@@ -170,7 +184,7 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
 function setLanguage(en) {
   document.documentElement.lang = en ? 'en' : 'zh-CN'
   document.title = en ? 'Xie Yuhang · Resume' : '解宇航 · 个人简历'
-  document.getElementById('download').href = en ? 'Xie-Yuhang-Resume.pdf?v=energycv5' : '解宇航-个人简历.pdf?v=energycv5'
+  document.getElementById('download').href = en ? 'Xie-Yuhang-Resume.pdf?v=hpc6' : '解宇航-个人简历.pdf?v=hpc6'
   document.querySelector('#navigation')?.setAttribute('aria-label',en?'Main navigation':'主导航')
   document.querySelector('#menu')?.setAttribute('aria-label',en?'Open navigation':'打开导航')
 }
