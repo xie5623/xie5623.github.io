@@ -30,7 +30,14 @@
   }
   toggle(false)
   matchMedia('(max-width:800px)').addEventListener('change',()=>toggle(false))
-  menu.onclick=()=>toggle(!bar.classList.contains('is-open'))
+  menu.onclick=()=>{
+    const open=!bar.classList.contains('is-open')
+    toggle(open)
+    if(open)bar.querySelector('nav a').focus({preventScroll:true})
+  }
+  bar.addEventListener('focusout',e=>{
+    if(e.relatedTarget && !bar.contains(e.relatedTarget))toggle(false)
+  })
   document.addEventListener('click',e=>{ if(!menu.contains(e.target))toggle(false) })
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && bar.classList.contains('is-open')) {toggle(false);menu.focus()}

@@ -10,7 +10,7 @@ const inView = new IntersectionObserver(entries => {
     }
   }
 }, {rootMargin:'0px 0px 5% 0px'})
-for (const el of all('.heading,.project,.reach>*,.box-link,.base')) {
+if(!compactHome)for (const el of all('.heading,.project,.reach>*,.box-link,.base')) {
   inView.observe(el)
 }
 

@@ -17,4 +17,11 @@ function nozzle() {
   }
   one('#flow').innerHTML = '<g fill="none" stroke="url(#wire)" stroke-width=".82">'+drawing+'</g>'
 }
-if(one("#flow"))nozzle()
+if(one('#flow')){
+  const near=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return
+    near.disconnect()
+    nozzle()
+  },{rootMargin:'300px'})
+  near.observe(one('#flow'))
+}

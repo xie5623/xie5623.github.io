@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
-if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
   const transition=document.createElement('style')
   transition.textContent='@view-transition{navigation:auto}'
   document.head.append(transition)
@@ -89,8 +89,8 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
 .cv main a{color:inherit}
 </style>
 <link rel="stylesheet" href="resume.css?v=energy1">
-<link rel="stylesheet" href="../assets/site.css?v=m1220">
-<script defer src="../assets/site.js?v=m1220" data-page="resume" data-root="../"></script>
+<link rel="stylesheet" href="../assets/site.css?v=m1227">
+<script defer src="../assets/site.js?v=m1227" data-page="resume" data-root="../"></script>
 </head>
 <body class="subpage cv">
 <main class="rail">
@@ -102,7 +102,7 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
 </div>
   </div>
   <header class="profile appear">
-    <div class="profile-art" aria-hidden="true"><img src="../assets/jet/reveal.webp" alt=""></div>
+    <div class="profile-art" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="../assets/jet/reveal-small.webp"><img src="../assets/jet/reveal.webp" alt=""></picture></div>
     <div lang="zh-CN"><h1>解宇航</h1><b class="subtitle">西北工业大学 · 飞行器动力专业</b><p>2028 届本科生 · 能源与动力方向 · 实习与校招 · 西安</p></div>
     <div lang="en"><h1>Yuhang Xie</h1><b class="subtitle">Northwestern Polytechnical University</b><p>Class of 2028 · Energy and propulsion · Xi’an</p></div>
     <aside><a href="mailto:xie5623@outlook.com">xie5623@outlook.com</a><a href="https://github.com/xie5623">github.com/xie5623</a><a href="https://xyhnwpu.space/">xyhnwpu.space</a></aside>

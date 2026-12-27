@@ -29,8 +29,8 @@ const engines = {
 }
 const lab = one('#lab'), split = one('#split'), motion = one('#motion')
 const rotors = {fan:document.getElementById('intro-rotor')}, library = {}
-const mobileScreen=matchMedia('(max-width: 540px), (max-width: 980px) and (orientation: landscape) and (max-height: 540px)')
-let kind = 'fan', stopped = false, visible = false, heroTimer
+const imageSuffix=compactHome?'-small.webp':'.webp'
+let kind = 'fan', stopped = compactHome || reduced.matches, visible = false, heroTimer
 const buttons = all('[data-engine]')
 
 function play() {
@@ -43,15 +43,23 @@ function play() {
   if (idle) return
   if (!rotors[kind]) {
     const strip = rotors[kind] = new Image()
-    strip.src = kind === 'fan' ? 'assets/rotor.webp' : 'assets/jet/spin.webp'
+    strip.src = (kind === 'fan' ? 'assets/rotor' : 'assets/jet/spin')+imageSuffix
   }
   const sheet = rotors[kind]
-  if (!sheet.complete) { sheet.onload=play; return }
-  if (!sheet.naturalWidth) return
+  if (!sheet.complete) { sheet.onload=sheet.onerror=play; return }
+  if (!sheet.naturalWidth) {
+    delete rotors[kind]
+    stopped=true
+    play()
+    motion.title='动画未载入，点击重试'
+    motion.setAttribute('aria-label',motion.title)
+    return
+  }
   const c = one('#'+kind+' canvas'), ctx = c.getContext('2d')
+  if(compactHome){c.width=sheet.naturalWidth/6;c.height=sheet.naturalHeight/4}
   let lastFrame=-1
   function spin(time) {
-    const frame=Math.floor(time*60/1000)%24
+    const frame=Math.floor(time*(compactHome?24:60)/1000)%24
     if(frame!==lastFrame){
       ctx.clearRect(0,0,c.width,c.height)
       ctx.drawImage(sheet,frame%6*c.width,Math.floor(frame/6)*c.height,c.width,c.height,0,0,c.width,c.height)
@@ -68,6 +76,7 @@ motion.onclick = () => {
 }
 reduced.addEventListener('change',()=>{
   document.documentElement.classList.remove('motion-enabled')
+  stopped=compactHome || reduced.matches
   play()
 })
 new IntersectionObserver(([e])=>{visible=e.isIntersecting; play()}).observe(one('.sky'))
@@ -77,7 +86,7 @@ play()
 function changeEngine(next) {
   kind = next
   const image=one('#'+kind+' img')
-  if(!image.src && image.dataset.src)image.src=image.dataset.src
+  if(!image.src && image.dataset.src)image.src=image.dataset.src+imageSuffix
   buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.engine===kind))
   all('.powerplant').forEach(el=>el.classList.toggle('active',el.id===kind))
   for (const el of [display,lab]) el.classList.toggle('jet',kind==='jet')
@@ -94,13 +103,13 @@ const poster = one('#orbit-still')
 const turnTime = 1.8
 const TURN_END = .25
 function movieFor(id) {
+  if(compactHome || reduced.matches)return null
   const v=document.createElement('video')
   v.muted=true
   v.playsInline=true
   v.preload='auto'
   v.disablePictureInPicture=true
-  const compact=mobileScreen.matches || navigator.connection?.saveData
-  const codec=compact?'avc1.640020':'avc1.640033'
+  const codec='avc1.640033'
   if (!v.canPlayType('video/mp4; codecs="'+codec+'"')) return Promise.resolve(null)
   return new Promise(resolve=>{
     function finish(movie){
@@ -123,14 +132,14 @@ function movieFor(id) {
     }
     v.onprogress=v.onloadeddata=v.oncanplaythrough=ready
     v.onerror=()=>finish(null)
-    v.src='assets/'+id+'/'+(compact?'mobile':'smooth')+'.mp4'
+    v.src='assets/'+id+'/smooth.mp4'
   })
 }
 function atlas(id) {
   if (!library[id]) {
     const load = name => {
       const image = new Image()
-      image.src = 'assets/'+id+'/'+name+'.webp'
+      image.src = 'assets/'+id+'/'+name+imageSuffix
       return image.decode().then(()=>image)
     }
     library[id] = Promise.all([
@@ -160,7 +169,7 @@ let replaying=false, pausedDirection=1
 
 function measure() {
   const w=lab.clientWidth, h=lab.clientHeight
-  const ratio=Math.min(devicePixelRatio,2,2600/Math.max(w,h))
+  const ratio=Math.min(devicePixelRatio,compactHome?1.25:2,2600/Math.max(w,h))
   surface.width = Math.round(w*ratio)
   surface.height = Math.round(h*ratio)
   ctx.setTransform(ratio,0,0,ratio,0,0)
@@ -215,7 +224,8 @@ async function prepare(id) {
   replaying=false; pausedDirection=1
   assets?.movie?.pause()
   orbitLayer.querySelector('video')?.remove()
-  poster.src=one('#'+id+' img').src
+  const image=one('#'+id+' img')
+  poster.src=image.currentSrc || image.src
   poster.hidden=false
   poster.style.opacity=1
   assets=null; pending=true
@@ -239,6 +249,10 @@ async function prepare(id) {
     const pack=await atlas(id)
     if (ticket!==version || !lab.open) return
     assets=pack; pending=false
+    if(compactHome || reduced.matches){
+      progress=1
+      direction=0
+    }
     if(pack.movie){
       pack.movie.hidden=true
       pack.movie.currentTime=0
@@ -268,7 +282,8 @@ function orbit(x,y,angle,width,t) {
   }
   orbitLayer.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+angle+'rad) scale('+(width/2016)+') translate(-50%,-50%)'
   const moving=video && (t>0 || entrance>=.9) && t<TURN_END
-  const src=t>=TURN_END || (!video && t>.125) ? assets?.profile.src : one('#'+kind+' img').src
+  const image=one('#'+kind+' img')
+  const src=t>=TURN_END || (!video && t>.125) ? assets?.profile.src : image.currentSrc || image.src
   if(src && poster.src!==src)poster.src=src
   poster.hidden=!!moving
   if(!video){
@@ -489,14 +504,15 @@ function update(now){
   request=0
   if(!lab.open || document.hidden) return
   // A 60 fps movie needs no extra layout work between very fast refreshes.
-  if(now-last<6 && direction && !pending && !closing){
+  if(now-last<(compactHome?30:6) && (direction || flowing) && !pending && !closing){
     request=requestAnimationFrame(update)
     return
   }
   const elapsed=Math.max(0,Math.min(60,now-last))
   last=now
   if(closing){
-    if(progress>0) progress=Math.max(0,progress-elapsed/1150)
+    if(compactHome || reduced.matches)entrance=0
+    else if(progress>0) progress=Math.max(0,progress-elapsed/1150)
     else entrance=Math.max(0,entrance-elapsed/620)
     if(!entrance){
       assets?.movie?.pause()
@@ -544,7 +560,8 @@ function leave(){
 }
 split.onclick = () => {
   if(lab.open)return
-  entrance=0; closing=false; switching=false
+  entrance=compactHome || reduced.matches ? 1 : 0
+  closing=false; switching=false
   lab.showModal()
   measure()
   prepare(kind)
@@ -559,7 +576,7 @@ buttons.forEach(b=>b.onclick=()=>{
   if(next===kind||closing)return
   if(!lab.open) return changeEngine(next)
   resetLayers()
-  if(!progress || pending){
+  if(!progress || pending || compactHome || reduced.matches){
     changeEngine(next)
     prepare(next)
     return
