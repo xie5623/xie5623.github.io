@@ -80,7 +80,14 @@ h1 span{color:#c3daee;font:400 clamp(21px,1.95vw,30px)/1.2 Georgia,serif;letter-
 .caption h3{font-size:clamp(20px,1.62vw,25px);margin:9px 0 12px;gap:10px}
 .caption .icon,.more-work .icon{width:21px;height:21px}
 .caption p{color:var(--sky-text);line-height:1.85;text-wrap:pretty}
-.more-work{margin-top:clamp(50px,5.4vw,82px);display:grid;grid-template-columns:1fr 2.12fr;border-top:1px solid #b4c6d5;padding-top:32px}
+.more-work,.campus{margin-top:clamp(50px,5.4vw,82px);display:grid;grid-template-columns:1fr 2.12fr;border-top:1px solid #b4c6d5;padding-top:32px}
+.campus .line-link{width:fit-content;margin-top:12px}
+.campus dl,.campus dd{margin:0}
+.campus dl>div{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--sky-rule)}
+.campus dl>div:first-child{padding-top:5px}
+.campus dt{font-size:clamp(17px,1.38vw,21px);font-weight:600}
+.campus dd{color:var(--sky-text);grid-column:1/-1}
+.campus dd:last-child{grid-row:1;grid-column:2;align-self:center;font-size:14px;font-variant-numeric:tabular-nums}
 .more-work a{display:grid;grid-template-columns:20% 1fr 28% auto;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid var(--sky-rule)}
 .more-work a:first-child{padding-top:7px}
 .more-work a span{font-size:14px;color:var(--blue)}
@@ -112,7 +119,7 @@ footer button:hover,footer a:hover{color:#8dccff}
   .grid{gap:20px}
   .caption h3{font-size:18px}
   .caption p{font-size:15px}
-  .more-work{grid-template-columns:25% 1fr}
+  .more-work,.campus{grid-template-columns:25% 1fr}
   .more-work a{grid-template-columns:17% 1fr 27% auto}
   .more-work small{font-size:14px}
   .email{gap:14px}
@@ -144,7 +151,11 @@ footer button:hover,footer a:hover{color:#8dccff}
   .caption h3{font-size:21px;margin:5px 0 8px}
   .caption p{line-height:1.75}
   .category,.category span{font-size:13px}
-  .more-work{display:block;margin-top:36px;padding-top:30px}
+  .more-work,.campus{display:block;margin-top:36px;padding-top:30px}
+  .campus>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .campus .line-link{margin:0}
+  .campus dd{font-size:15px}
+  .campus dd:last-child{font-size:13px}
   .more-work h2{margin-bottom:16px}
   .more-work a,.more-work a:first-child{grid-template-columns:auto 1fr auto;padding:18px 0;gap:3px 12px}
   .more-work strong{grid-column:1/3;grid-row:1}
@@ -201,5 +212,5 @@ footer button:hover,footer a:hover{color:#8dccff}
   .sky *,.reach *{color:black!important}
   .intro{width:100%}
   .sky .display,.actions,.mesh,.email button,.base,.caption .icon,.line-link,.intro .desktop-note{display:none}
-  .project,.more-work,.reach{break-inside:avoid}
+  .project,.more-work,.campus,.reach{break-inside:avoid}
 }

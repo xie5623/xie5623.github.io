@@ -40,6 +40,9 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
  .cv dl>div:first-child{padding-top:0}
  .cv dl>div:last-child{border:0;padding-bottom:0}
  :lang(en) .cv-grid section h3{letter-spacing:-.015em}
+ .cv .campus dl>div{grid-template-columns:minmax(8em,18%) 1fr auto;align-items:baseline}
+ .cv .campus dd:last-child{color:#50637a;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ html[lang=en] .cv .campus dl>div{grid-template-columns:10.5em 1fr auto}
  @media(max-width:1000px){
   .cv-grid section{grid-template-columns:23% minmax(0,1fr)}
   .cv aside{gap:0 14px}
@@ -73,9 +76,14 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
   .cv dl>div{grid-template-columns:5.5em 1fr;font-size:15px;gap:4px}
   :lang(en) .cv-grid dl>div{grid-template-columns:7.5em 1fr}
  }
+ @media(max-width:1000px){
+  .cv .campus dl>div,html[lang=en] .cv .campus dl>div{grid-template-columns:1fr auto;gap:4px 10px}
+  .cv .campus dd{grid-row:2;grid-column:1/-1}
+  .cv .campus dd:last-child{grid-row:1;grid-column:2;font-size:13px}
+ }
  @media(max-width:540px){
   .cv aside a:last-child{display:none}
-  .cv-grid dl>div{display:block}
+  .cv-grid section:not(.campus) dl>div{display:block}
   .cv dt{margin-bottom:3px}
  }
  @media(max-width:375px){
@@ -90,24 +98,27 @@ html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
 @page{size:A4;margin:0}
 @media print{
  #sitebar,#sitefoot,.resume-toolbar,.profile-art,.subtitle,.to-project i{display:none!important}
- body.subpage.cv{background:white;padding:0;color:#344760;font-size:10.6pt;line-height:1.53;print-color-adjust:exact}
+ body.subpage.cv{background:white;padding:0;color:#344760;font-size:10.5pt;line-height:1.45;print-color-adjust:exact}
  body.cv main.rail{width:210mm;padding:11mm 14mm 7mm}
  .cv main header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #10283f;padding-bottom:15px}
  .cv main header h1{font-size:27pt;margin-bottom:5px}
  .cv main header p,.cv main aside{font-size:10pt;line-height:1.55}
  .cv aside{display:flex;flex-direction:column;align-items:flex-end}
- .cv main h2{font-size:13pt;margin:16px 0 9px;display:flex;align-items:center;gap:10px;line-height:1.4;color:#1158c7}
+ .cv main h2{font-size:13pt;margin:14px 0 8px;display:flex;align-items:center;gap:10px;line-height:1.4;color:#1158c7}
  .cv main h2:after{content:"";height:1px;flex:1;background:#dbe5f1}
  .cv main h3{font-size:11.8pt;line-height:1.5;margin:0 0 2px}
  .cv main h3 span{font-size:9.6pt;color:#516986}
  .cv h1,.cv h3,.cv dt{color:#10283f}
  .cv ul{margin:0;padding-left:1.3em}
  .cv main li{margin-top:2px}
- .cv article+article{margin-top:14px}
+ .cv article+article{margin-top:12px}
  .cv dl>div{display:flex;align-items:baseline;gap:22px;margin-top:2px}
- .cv dt{min-width:4.4em}
- html[lang=en] .cv main.rail{font-size:10.3pt;line-height:1.44}
- html[lang=en] .cv dt{min-width:6.55em}
+ .cv dt{min-width:5em}
+ .cv .campus dl>div{display:grid;grid-template-columns:7em 1fr auto;gap:10px;margin-top:5px}
+ html[lang=en] .cv .campus dl>div{grid-template-columns:9.8em 1fr auto}
+ .cv .campus dd:last-child{color:#516986;font-size:9.5pt;white-space:nowrap}
+ html[lang=en] .cv main.rail{font-size:10.2pt;line-height:1.36}
+ html[lang=en] .cv dt{min-width:7em}
  .cv .to-project{color:#14447b}
  .cv .to-project:after{content:' ↗';color:#1158c7;font-size:9pt}
  .cv main article{break-inside:avoid}
