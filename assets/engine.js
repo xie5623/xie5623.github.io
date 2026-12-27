@@ -29,7 +29,7 @@ const engines = {
 }
 const lab = one('#lab'), split = one('#split'), motion = one('#motion')
 const rotors = {fan:document.getElementById('intro-rotor')}, library = {}
-const imageSuffix=compactHome?'-small.webp':'.webp'
+const imageSuffix=compactHome?'-small.webp?v=a8060b8':'.webp'
 let kind = 'fan', stopped = compactHome || reduced.matches, visible = false, heroTimer
 const buttons = all('[data-engine]')
 
