@@ -33,6 +33,23 @@ const imageSuffix=compactHome?'-small.webp?v=a8060b8':'.webp'
 let kind = 'fan', stopped = compactHome || reduced.matches, visible = false, heroTimer
 const buttons = all('[data-engine]')
 
+// Cut out the intake in the canvas itself. The sprite corners contain other parts of the casing.
+function intakeMask(id,w,h) {
+  const mask=document.createElement('canvas')
+  mask.width=w; mask.height=h
+  const pen=mask.getContext('2d')
+  if(!pen)return null
+  const radius=w*(id==='fan'?.49:.38)
+  pen.translate(radius,h/2)
+  pen.scale(radius,h/2)
+  const fade=pen.createRadialGradient(0,0,id==='fan'?.975:.96,0,0,1)
+  fade.addColorStop(0,'black')
+  fade.addColorStop(1,'transparent')
+  pen.fillStyle=fade
+  pen.fillRect(-1,-1,2,2)
+  return mask
+}
+
 function play() {
   cancelAnimationFrame(heroTimer)
   const idle = stopped || !visible || document.hidden || lab.open
@@ -47,7 +64,10 @@ function play() {
   }
   const sheet = rotors[kind]
   if (!sheet.complete) { sheet.onload=sheet.onerror=play; return }
-  if (!sheet.naturalWidth) {
+  const c=one('#'+kind+' canvas'), ctx=c.getContext('2d')
+  const w=sheet.naturalWidth/6, h=sheet.naturalHeight/4
+  const mask=ctx && w && h && intakeMask(kind,w,h)
+  if (!mask) {
     delete rotors[kind]
     stopped=true
     play()
@@ -55,14 +75,15 @@ function play() {
     motion.setAttribute('aria-label',motion.title)
     return
   }
-  const c = one('#'+kind+' canvas'), ctx = c.getContext('2d')
-  if(compactHome){c.width=sheet.naturalWidth/6;c.height=sheet.naturalHeight/4}
+  if(c.width!==w || c.height!==h){c.width=w;c.height=h}
   let lastFrame=-1
   function spin(time) {
     const frame=Math.floor(time*(compactHome?24:60)/1000)%24
     if(frame!==lastFrame){
-      ctx.clearRect(0,0,c.width,c.height)
-      ctx.drawImage(sheet,frame%6*c.width,Math.floor(frame/6)*c.height,c.width,c.height,0,0,c.width,c.height)
+      ctx.globalCompositeOperation='copy'
+      ctx.drawImage(mask,0,0)
+      ctx.globalCompositeOperation='source-in'
+      ctx.drawImage(sheet,frame%6*w,Math.floor(frame/6)*h,w,h,0,0,w,h)
       lastFrame=frame
     }
     heroTimer=requestAnimationFrame(spin)
